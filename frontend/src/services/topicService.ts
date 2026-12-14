@@ -28,6 +28,15 @@ export const topicService = {
     return response.data;
   },
 
+  createTopicsBulk: async (data: {
+    subject_id: string;
+    raw_text: string;
+    difficulty: "EASY" | "MEDIUM" | "HARD";
+  }): Promise<Topic[]> => {
+    const response = await api.post<Topic[]>("/topics/bulk", data);
+    return response.data;
+  },
+
   updateTopic: async (id: string, data: TopicUpdatePayload): Promise<Topic> => {
     const response = await api.patch<Topic>(`/topics/${id}`, data);
     return response.data;

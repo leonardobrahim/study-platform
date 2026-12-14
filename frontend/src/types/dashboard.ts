@@ -35,6 +35,25 @@ export interface ReviewsSummary {
   upcoming: number;
 }
 
+export interface PriorityStudyItem {
+  id: string;
+  kind: "REVIEW" | "ASSESSMENT" | "TASK";
+  title: string;
+  subtitle: string;
+  urgency_label: string;
+  subject_id: string | null;
+  subject_name: string | null;
+  subject_color: string | null;
+  topic_id: string | null;
+  due_date: string | null;
+}
+
+export interface HeatmapDay {
+  date: string;
+  time_seconds: number;
+  level: number;
+}
+
 export interface DashboardData {
   total_time_studied_seconds: number;
   pending_tasks_count: number;
@@ -45,4 +64,6 @@ export interface DashboardData {
   study_time_by_subject: StudyTimeBySubject[];
   study_time_last_7_days: StudyTimeByDay[];
   reviews_summary: ReviewsSummary;
+  study_queue: PriorityStudyItem[];
+  study_heatmap: HeatmapDay[];
 }

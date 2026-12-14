@@ -19,3 +19,6 @@ __pycache__/
 # Banco de dados local (se usar SQLite futuramente)
 *.sqlite3
 *.db
+.neon
+node_modules/
+.env.local

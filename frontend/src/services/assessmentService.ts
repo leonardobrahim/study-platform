@@ -12,6 +12,8 @@ export const assessmentService = {
     type: string;
     date: string | null;
     subject_id: string;
+    weight?: number;
+    grade?: number | null;
     topic_ids: string[];
   }) => {
     const response = await api.post<Assessment>("/assessments", data);
@@ -24,8 +26,10 @@ export const assessmentService = {
       title: string;
       type: string;
       date: string | null;
+      weight: number;
+      grade: number | null;
       topic_ids: string[];
-    }>
+    }>,
   ) => {
     const response = await api.patch<Assessment>(`/assessments/${id}`, data);
     return response.data;

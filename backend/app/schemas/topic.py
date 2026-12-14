@@ -19,6 +19,12 @@ class TopicCreate(TopicBase):
     pass
 
 
+class TopicBulkCreate(BaseModel):
+    subject_id: UUID
+    raw_text: str = Field(..., min_length=1)
+    difficulty: TopicDifficulty = "MEDIUM"
+
+
 class TopicUpdate(BaseModel):
     name: Optional[str] = Field(None, min_length=1, max_length=200)
     description: Optional[str] = None

@@ -29,4 +29,17 @@ export const authService = {
     const response = await api.get<User>("/auth/me");
     return response.data;
   },
+
+  seedDemo: async (): Promise<{
+    message: string;
+    semester_id: string;
+    subjects_count: number;
+  }> => {
+    const response = await api.post<{
+      message: string;
+      semester_id: string;
+      subjects_count: number;
+    }>("/auth/seed-demo");
+    return response.data;
+  },
 };

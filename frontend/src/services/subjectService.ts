@@ -1,5 +1,5 @@
 import { api } from "./api";
-import type { Subject } from "../types/subject";
+import type { Subject, SubjectOverview } from "../types/subject";
 
 export interface SubjectPayload {
   name: string;
@@ -8,12 +8,18 @@ export interface SubjectPayload {
   professor: string | null;
   description: string | null;
   color: string | null;
+  passing_grade?: number;
 }
 
 export const subjectService = {
   getSubjects: async (semesterId?: string): Promise<Subject[]> => {
     const params = semesterId ? { semester_id: semesterId } : undefined;
     const response = await api.get<Subject[]>("/subjects/", { params });
+    return response.data;
+  },
+
+  getSubjectOverview: async (id: string): Promise<SubjectOverview> => {
+    const response = await api.get<SubjectOverview>(`/subjects/${id}/overview`);
     return response.data;
   },
 

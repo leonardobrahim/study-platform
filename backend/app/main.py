@@ -1,5 +1,7 @@
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
+from sqlalchemy.orm import Session
 
 from app.api import (
     assessments,
@@ -14,6 +16,7 @@ from app.api import (
     topics,
 )
 from app.core.config import settings
+from app.core.database import get_db
 
 app = FastAPI(
     title="Plataforma de Estudos API",
@@ -49,3 +52,9 @@ def root():
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
+
+
+@app.get("/health/db")
+def health_check_db(db: Session = Depends(get_db)):
+    db.execute(text("SELECT 1"))
+    return {"status": "ok", "database": "connected"}
