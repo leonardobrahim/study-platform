@@ -5,6 +5,8 @@ export interface Assessment {
   title: string;
   type: "PROVA" | "TRABALHO";
   date: string | null;
+  weight: number;
+  grade: number | null;
   subject_id: string;
   user_id: string;
   topics: Topic[];

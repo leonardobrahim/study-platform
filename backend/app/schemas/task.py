@@ -7,6 +7,14 @@ TaskStatus = Literal["PENDING", "COMPLETED"]
 TaskPriority = Literal["LOW", "MEDIUM", "HIGH"]
 
 
+class TaskSubjectResponse(BaseModel):
+    id: UUID
+    name: str
+    color: Optional[str] = None
+
+    model_config = ConfigDict(from_attributes=True)
+
+
 class TaskBase(BaseModel):
     title: str = Field(..., min_length=1, max_length=200)
     description: Optional[str] = None
@@ -38,5 +46,6 @@ class TaskResponse(TaskBase):
     user_id: UUID
     created_at: datetime
     completed_at: Optional[datetime] = None
+    subject: Optional[TaskSubjectResponse] = None
 
     model_config = ConfigDict(from_attributes=True)

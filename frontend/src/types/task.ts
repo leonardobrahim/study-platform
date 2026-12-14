@@ -1,3 +1,9 @@
+export interface TaskSubject {
+  id: string;
+  name: string;
+  color: string | null;
+}
+
 export interface Task {
   id: string;
   title: string;
@@ -10,4 +16,5 @@ export interface Task {
   topic_id: string | null;
   created_at: string;
   completed_at: string | null;
+  subject?: TaskSubject | null;
 }
