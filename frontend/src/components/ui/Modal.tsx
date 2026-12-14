@@ -44,19 +44,23 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 bg-gray-900/50 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-[2px]"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
     >
       <div
-        className={`bg-white rounded-xl shadow-xl border border-gray-100 w-full ${maxWidthClasses[maxWidth]} p-6 max-h-[90vh] overflow-y-auto`}
+        className={`bg-white rounded-t-3xl sm:rounded-3xl shadow-pop w-full ${maxWidthClasses[maxWidth]} p-5 sm:p-6 max-h-[92vh] sm:max-h-[90vh] overflow-y-auto animate-rise`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 mb-5">
-          <div className="flex items-center gap-2.5 min-w-0">
-            {icon && <div className="shrink-0">{icon}</div>}
+          <div className="flex items-center gap-3 min-w-0">
+            {icon && (
+              <div className="shrink-0 w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center">
+                {icon}
+              </div>
+            )}
             <div className="min-w-0">
               <h2
                 id="modal-title"
@@ -73,8 +77,8 @@ export function Modal({
           <button
             type="button"
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 hover:bg-gray-100 p-1 rounded-lg transition-colors cursor-pointer shrink-0"
-            aria-label="Fechar modal"
+            className="text-gray-400 hover:text-gray-700 hover:bg-gray-100 p-1.5 rounded-lg transition-colors cursor-pointer shrink-0"
+            aria-label="Fechar"
           >
             <X size={20} />
           </button>

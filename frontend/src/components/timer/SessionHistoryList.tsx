@@ -120,7 +120,7 @@ export function SessionHistoryList({
                     <div
                       className="p-3 rounded-lg text-white shrink-0"
                       style={{
-                        backgroundColor: subject?.color || "#4f46e5",
+                        backgroundColor: subject?.color || "#0f766e",
                       }}
                     >
                       <BookOpen size={20} />
@@ -141,7 +141,7 @@ export function SessionHistoryList({
                       )}
                     </div>
                     <div className="text-right shrink-0">
-                      <p className="font-bold text-indigo-600">
+                      <p className="font-bold text-brand-600">
                         {formatDuration(session.duration ?? 0)}
                       </p>
                       <p className="text-xs text-gray-400">

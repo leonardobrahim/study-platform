@@ -7,7 +7,7 @@ import {
   SUBJECT_COLOR_PALETTE,
   getSubjectColor,
 } from "../../utils/subjectColors";
-import { Button, Modal } from "../ui";
+import { Button, Modal, Select } from "../ui";
 
 interface SubjectFormModalProps {
   isOpen: boolean;
@@ -123,7 +123,7 @@ export function SubjectFormModal({
             required
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-colors"
             placeholder="Ex: Banco de Dados"
           />
         </div>
@@ -133,22 +133,18 @@ export function SubjectFormModal({
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Semestre
             </label>
-            <select
-              required
+            <Select
               value={form.semester_id}
-              onChange={(e) =>
-                setForm({ ...form, semester_id: e.target.value })
-              }
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
-            >
-              <option value="">Selecione...</option>
-              {semesters.map((sem) => (
-                <option key={sem.id} value={sem.id}>
-                  {sem.name} ({sem.year}.{sem.period}
-                  {sem.status === "ARCHIVED" ? " • arquivado" : ""})
-                </option>
-              ))}
-            </select>
+              onChange={(val) => setForm({ ...form, semester_id: val })}
+              sheetTitle="Selecione o semestre"
+              placeholder="Selecione..."
+              options={semesters.map((sem) => ({
+                value: sem.id,
+                label: `${sem.name} (${sem.year}.${sem.period}${
+                  sem.status === "ARCHIVED" ? " • arquivado" : ""
+                })`,
+              }))}
+            />
           </div>
 
           <div>
@@ -159,7 +155,7 @@ export function SubjectFormModal({
               type="text"
               value={form.code}
               onChange={(e) => setForm({ ...form, code: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-colors"
               placeholder="Ex: BD101"
             />
           </div>
@@ -212,7 +208,7 @@ export function SubjectFormModal({
               type="text"
               value={form.professor}
               onChange={(e) => setForm({ ...form, professor: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-colors"
             />
           </div>
           <div>
@@ -229,7 +225,7 @@ export function SubjectFormModal({
               onChange={(e) =>
                 setForm({ ...form, passing_grade: e.target.value })
               }
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-colors"
             />
           </div>
         </div>
@@ -242,7 +238,7 @@ export function SubjectFormModal({
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
             rows={2}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors resize-none"
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-colors resize-none"
           />
         </div>
 

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import type { Topic } from "../../types/subject";
-import { Button, Modal } from "../ui";
+import { Button, Modal, Select } from "../ui";
 
 export interface TopicFormValues {
   name: string;
@@ -97,7 +97,7 @@ export function TopicFormModal({
             required
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-colors"
             placeholder="Ex: Normalização"
           />
         </div>
@@ -110,7 +110,7 @@ export function TopicFormModal({
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
             rows={2}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors resize-none"
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-colors resize-none"
           />
         </div>
 
@@ -119,39 +119,41 @@ export function TopicFormModal({
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Dificuldade
             </label>
-            <select
+            <Select
               value={form.difficulty}
-              onChange={(e) =>
+              onChange={(val) =>
                 setForm({
                   ...form,
-                  difficulty: e.target.value as TopicFormState["difficulty"],
+                  difficulty: val as TopicFormState["difficulty"],
                 })
               }
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
-            >
-              <option value="EASY">Fácil</option>
-              <option value="MEDIUM">Médio</option>
-              <option value="HARD">Difícil</option>
-            </select>
+              sheetTitle="Dificuldade"
+              options={[
+                { value: "EASY", label: "Fácil", dotColor: "#16a34a" },
+                { value: "MEDIUM", label: "Médio", dotColor: "#d97706" },
+                { value: "HARD", label: "Difícil", dotColor: "#e11d48" },
+              ]}
+            />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Status
             </label>
-            <select
+            <Select
               value={form.status}
-              onChange={(e) =>
+              onChange={(val) =>
                 setForm({
                   ...form,
-                  status: e.target.value as TopicFormState["status"],
+                  status: val as TopicFormState["status"],
                 })
               }
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
-            >
-              <option value="NOT_STARTED">Não iniciado</option>
-              <option value="IN_PROGRESS">Em andamento</option>
-              <option value="COMPLETED">Concluído</option>
-            </select>
+              sheetTitle="Status"
+              options={[
+                { value: "NOT_STARTED", label: "Não iniciado" },
+                { value: "IN_PROGRESS", label: "Em andamento" },
+                { value: "COMPLETED", label: "Concluído" },
+              ]}
+            />
           </div>
         </div>
 

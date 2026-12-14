@@ -120,7 +120,7 @@ export function Semesters() {
 
   if (loading)
     return (
-      <div className="text-indigo-600 font-bold">Carregando semestres...</div>
+      <div className="text-brand-600 font-bold">Carregando semestres...</div>
     );
 
   return (
@@ -132,7 +132,7 @@ export function Semesters() {
         </div>
         <button
           onClick={openCreateModal}
-          className="flex items-center gap-2 bg-indigo-600 text-white font-semibold px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors cursor-pointer"
+          className="flex items-center gap-2 bg-brand-600 text-white font-semibold px-4 py-2 rounded-lg hover:bg-brand-700 transition-colors cursor-pointer"
         >
           <Plus size={18} />
           Novo Semestre
@@ -154,7 +154,7 @@ export function Semesters() {
               className="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between"
             >
               <div className="flex items-center gap-4">
-                <div className="bg-indigo-100 p-3 rounded-lg text-indigo-600">
+                <div className="bg-brand-100 p-3 rounded-lg text-brand-600">
                   <Calendar size={20} />
                 </div>
                 <div>
@@ -167,7 +167,7 @@ export function Semesters() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => openEditModal(semester)}
-                  className="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer"
+                  className="p-2 text-gray-400 hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors cursor-pointer"
                   title="Editar"
                 >
                   <Pencil size={18} />
@@ -219,7 +219,7 @@ export function Semesters() {
                   </div>
                   <button
                     onClick={() => toggleArchiveStatus(semester)}
-                    className="flex items-center gap-2 text-sm text-indigo-600 hover:text-indigo-700 font-medium cursor-pointer"
+                    className="flex items-center gap-2 text-sm text-brand-600 hover:text-brand-700 font-medium cursor-pointer"
                   >
                     <ArchiveRestore size={16} />
                     Reativar
@@ -263,7 +263,7 @@ export function Semesters() {
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-colors"
                   placeholder="Ex: 2026.2"
                 />
               </div>
@@ -280,7 +280,7 @@ export function Semesters() {
                     onChange={(e) =>
                       setForm({ ...form, year: Number(e.target.value) })
                     }
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -295,7 +295,7 @@ export function Semesters() {
                     onChange={(e) =>
                       setForm({ ...form, period: Number(e.target.value) })
                     }
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -303,7 +303,7 @@ export function Semesters() {
               <button
                 type="submit"
                 disabled={saving}
-                className="w-full bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-brand-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-brand-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {saving
                   ? "Salvando..."

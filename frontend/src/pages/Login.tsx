@@ -1,8 +1,14 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { BookOpen, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { Navigate, useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import { useSlowFlag } from "../hooks/useSlowFlag";
+import { AuthShell } from "../components/auth/AuthShell";
+import { PasswordField } from "../components/auth/PasswordField";
+import { Button } from "../components/ui";
+import { describeAuthError } from "../utils/authErrors";
+import { inputClass, labelClass } from "../utils/formStyles";
 
 const DEMO_EMAIL = import.meta.env.VITE_DEMO_EMAIL || "portfolio@teste.com";
 const DEMO_PASSWORD = import.meta.env.VITE_DEMO_PASSWORD || "portfolio123";
@@ -14,6 +20,7 @@ export function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [loadingDemo, setLoadingDemo] = useState(false);
+  const isSlow = useSlowFlag(loading || loadingDemo);
   const navigate = useNavigate();
 
   if (isAuthenticated) {
@@ -28,8 +35,8 @@ export function Login() {
     try {
       await signIn(email, password);
       navigate("/dashboard");
-    } catch {
-      setError("E-mail ou senha incorretos.");
+    } catch (err) {
+      setError(describeAuthError(err, "E-mail ou senha incorretos."));
     } finally {
       setLoading(false);
     }
@@ -44,101 +51,115 @@ export function Login() {
     try {
       await signIn(DEMO_EMAIL, DEMO_PASSWORD);
       navigate("/dashboard");
-    } catch {
-      setError("Não foi possível acessar a conta demo agora. Tente novamente.");
+    } catch (err) {
+      setError(
+        describeAuthError(
+          err,
+          "Não foi possível acessar a conta demo agora. Tente novamente.",
+        ),
+      );
     } finally {
       setLoadingDemo(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
-      <div className="bg-white p-8 rounded-xl shadow-lg w-full max-w-md border border-gray-100">
-        <div className="flex flex-col items-center justify-center mb-8">
-          <div className="bg-indigo-100 p-3 rounded-full mb-4">
-            <BookOpen className="w-8 h-8 text-indigo-600" />
-          </div>
-          <h1 className="text-2xl font-bold text-gray-900">
-            Plataforma de Estudos
-          </h1>
-          <p className="text-gray-500 text-sm mt-1">
-            Acesse sua conta para continuar
-          </p>
-        </div>
-
-        {error && (
-          <div className="bg-red-50 text-red-600 p-3 rounded-lg text-sm mb-4 text-center">
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleLogin} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              E-mail
-            </label>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
-              placeholder="seu@email.com"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Senha
-            </label>
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
-              placeholder="••••••••"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading || loadingDemo}
-            className="w-full bg-indigo-600 text-white font-semibold py-2.5 px-4 rounded-lg hover:bg-indigo-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-          >
-            {loading ? "Entrando..." : "Entrar"}
-          </button>
-        </form>
-
-        <div className="relative my-6">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-gray-200" />
-          </div>
-          <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-white px-2 text-gray-400">ou teste agora</span>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={handleDemoLogin}
-          disabled={loading || loadingDemo}
-          className="w-full flex items-center justify-center gap-2 bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold py-2.5 px-4 rounded-lg hover:bg-indigo-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-        >
-          <Sparkles size={18} />
-          {loadingDemo ? "Acessando conta demo..." : "Entrar com conta demo"}
-        </button>
-
-        <p className="text-center text-sm text-gray-500 mt-6">
-          Não tem uma conta?{" "}
+    <AuthShell
+      title="Bem-vindo de volta"
+      subtitle="Entre para continuar a sua trilha."
+      footer={
+        <p className="text-gray-500">
+          Ainda não tem conta?{" "}
           <Link
             to="/signup"
-            className="text-indigo-600 font-medium hover:underline"
+            className="text-brand-600 font-bold hover:underline"
           >
             Criar conta
           </Link>
         </p>
+      }
+    >
+      {error && (
+        <div
+          role="alert"
+          className="bg-red-50 text-red-700 ring-1 ring-red-100 p-3.5 rounded-xl text-sm mb-5"
+        >
+          {error}
+        </div>
+      )}
+
+      {isSlow && !error && (
+        <div
+          role="status"
+          className="bg-accent-50 text-accent-700 ring-1 ring-accent-200 p-3.5 rounded-xl text-sm mb-5"
+        >
+          Acordando o servidor... na primeira visita do dia isso pode levar até
+          1 minuto. Já já você entra!
+        </div>
+      )}
+
+      <form onSubmit={handleLogin} className="space-y-4">
+        <div>
+          <label htmlFor="login-email" className={labelClass}>
+            E-mail
+          </label>
+          <input
+            id="login-email"
+            type="email"
+            required
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className={inputClass}
+            placeholder="voce@universidade.edu.br"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="login-password" className={labelClass}>
+            Senha
+          </label>
+          <PasswordField
+            id="login-password"
+            required
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Sua senha"
+          />
+        </div>
+
+        <Button
+          type="submit"
+          size="lg"
+          isLoading={loading}
+          disabled={loadingDemo}
+          className="w-full"
+        >
+          {loading ? "Entrando..." : "Entrar"}
+        </Button>
+      </form>
+
+      <div className="relative my-6">
+        <div className="absolute inset-0 flex items-center">
+          <div className="w-full border-t border-gray-200" />
+        </div>
+        <div className="relative flex justify-center text-xs uppercase tracking-wider">
+          <span className="bg-gray-50 px-3 text-gray-400">
+            ou conheça sem compromisso
+          </span>
+        </div>
       </div>
-    </div>
+
+      <button
+        type="button"
+        onClick={handleDemoLogin}
+        disabled={loading || loadingDemo}
+        className="w-full flex items-center justify-center gap-2 bg-accent-50 text-accent-700 ring-1 ring-accent-200 font-bold py-3 px-4 rounded-2xl hover:bg-accent-100 active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+      >
+        <Sparkles size={18} />
+        {loadingDemo ? "Acessando conta demo..." : "Explorar com a conta demo"}
+      </button>
+    </AuthShell>
   );
 }

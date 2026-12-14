@@ -1,6 +1,7 @@
 import { BookOpen, Layers, Pause, Play, Square } from "lucide-react";
 import type { Subject, Topic } from "../../types/subject";
-import { Card } from "../ui";
+import { getSubjectColor } from "../../utils/subjectColors";
+import { Card, Select } from "../ui";
 
 interface TimerDisplayProps {
   subjects: Subject[];
@@ -45,43 +46,43 @@ export function TimerDisplay({
           <label className="text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
             <BookOpen size={16} /> Disciplina *
           </label>
-          <select
+          <Select
             value={selectedSubject}
-            onChange={(e) => onSelectSubject(e.target.value)}
+            onChange={onSelectSubject}
             disabled={isSessionActive}
-            className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors disabled:bg-gray-100 disabled:cursor-not-allowed cursor-pointer text-sm"
-          >
-            <option value="">Selecione uma disciplina...</option>
-            {subjects.map((subject) => (
-              <option key={subject.id} value={subject.id}>
-                {subject.name}
-              </option>
-            ))}
-          </select>
+            sheetTitle="Selecione uma disciplina"
+            placeholder="Selecione uma disciplina..."
+            options={subjects.map((subject) => ({
+              value: subject.id,
+              label: subject.name,
+              dotColor: getSubjectColor(subject.color),
+            }))}
+          />
         </div>
 
         <div>
           <label className="text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
             <Layers size={16} /> Conteúdo (opcional)
           </label>
-          <select
+          <Select
             value={selectedTopic}
-            onChange={(e) => onSelectTopic(e.target.value)}
+            onChange={onSelectTopic}
             disabled={isSessionActive || !selectedSubject}
-            className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors disabled:bg-gray-100 disabled:cursor-not-allowed cursor-pointer text-sm"
-          >
-            <option value="">Estudo geral da matéria</option>
-            {filteredTopics.map((topic) => (
-              <option key={topic.id} value={topic.id}>
-                {topic.name}
-              </option>
-            ))}
-          </select>
+            sheetTitle="Selecione um conteúdo"
+            placeholder="Estudo geral da matéria"
+            options={[
+              { value: "", label: "Estudo geral da matéria" },
+              ...filteredTopics.map((topic) => ({
+                value: topic.id,
+                label: topic.name,
+              })),
+            ]}
+          />
         </div>
       </div>
 
       {selectedTopic && (
-        <p className="text-xs font-medium text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-4">
+        <p className="text-xs font-medium text-brand-600 bg-brand-50 px-3 py-1 rounded-full mb-4">
           Ao finalizar, uma revisão espaçada será agendada automaticamente para este conteúdo.
         </p>
       )}
@@ -97,7 +98,7 @@ export function TimerDisplay({
           className={`flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-lg transition-all cursor-pointer w-full sm:w-auto ${
             isRunning
               ? "bg-yellow-100 text-yellow-700 hover:bg-yellow-200"
-              : "bg-indigo-600 text-white hover:bg-indigo-700 shadow-md hover:shadow-lg"
+              : "bg-brand-600 text-white hover:bg-brand-700 shadow-md hover:shadow-lg"
           }`}
         >
           {isRunning ? (

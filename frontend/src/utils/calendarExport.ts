@@ -65,7 +65,7 @@ export function downloadCalendarCsv(
   const link = document.createElement("a");
   const slug = monthLabel.toLowerCase().replace(/\s+/g, "-");
   link.href = url;
-  link.setAttribute("download", `studyapp-calendario-${slug}.csv`);
+  link.setAttribute("download", `unitrilha-calendario-${slug}.csv`);
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -134,7 +134,7 @@ export function exportCalendarPdf(
       </head>
       <body>
         <h1>Cronograma de Estudos — ${htmlEscape(monthLabel)}</h1>
-        <p>Exportado pelo StudyApp (${sorted.length} evento(s))</p>
+        <p>Exportado pela UniTrilha (${sorted.length} evento(s))</p>
         <table>
           <thead>
             <tr>

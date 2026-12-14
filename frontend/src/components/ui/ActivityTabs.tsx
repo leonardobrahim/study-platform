@@ -3,14 +3,14 @@ import { Award, CheckSquare } from "lucide-react";
 
 export function ActivityTabs() {
   return (
-    <div className="inline-flex bg-white p-1 rounded-xl border border-gray-200 shadow-sm">
+    <div className="inline-flex bg-white p-1 rounded-2xl shadow-card ring-1 ring-gray-900/5">
       <NavLink
         to="/tasks"
         className={({ isActive }) =>
-          `flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
+          `flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${
             isActive
-              ? "bg-indigo-600 text-white"
-              : "text-gray-600 hover:bg-gray-50"
+              ? "bg-brand-600 text-white shadow-sm"
+              : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
           }`
         }
       >
@@ -20,10 +20,10 @@ export function ActivityTabs() {
       <NavLink
         to="/assessments"
         className={({ isActive }) =>
-          `flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
+          `flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${
             isActive
-              ? "bg-indigo-600 text-white"
-              : "text-gray-600 hover:bg-gray-50"
+              ? "bg-brand-600 text-white shadow-sm"
+              : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
           }`
         }
       >

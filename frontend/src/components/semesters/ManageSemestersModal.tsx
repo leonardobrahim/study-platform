@@ -3,7 +3,7 @@ import { Archive, ArchiveRestore, Calendar, Pencil, Plus } from "lucide-react";
 import { semesterService } from "../../services/semesterService";
 import type { Semester } from "../../types/semester";
 import { useToast } from "../../hooks/useToast";
-import { Badge, Button, Modal } from "../ui";
+import { Badge, Button, Modal, Select } from "../ui";
 
 interface ManageSemestersModalProps {
   isOpen: boolean;
@@ -100,7 +100,7 @@ export function ManageSemestersModal({
       onClose={onClose}
       title="Gerenciar Semestres"
       subtitle="Organize seus períodos letivos e alterne o semestre ativo."
-      icon={<Calendar className="text-indigo-600" size={20} />}
+      icon={<Calendar className="text-brand-600" size={20} />}
       maxWidth="lg"
     >
       <div className="space-y-5">
@@ -138,7 +138,7 @@ export function ManageSemestersModal({
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="Ex: 2026.2"
-                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-indigo-500 outline-none"
+                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-brand-500 outline-none"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -153,23 +153,22 @@ export function ManageSemestersModal({
                   onChange={(e) =>
                     setForm({ ...form, year: Number(e.target.value) })
                   }
-                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-indigo-500 outline-none"
+                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-brand-500 outline-none"
                 />
               </div>
               <div>
                 <label className="block text-xs font-medium text-gray-700 mb-1">
                   Período
                 </label>
-                <select
-                  value={form.period}
-                  onChange={(e) =>
-                    setForm({ ...form, period: Number(e.target.value) })
-                  }
-                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-indigo-500 outline-none"
-                >
-                  <option value={1}>1º Semestre</option>
-                  <option value={2}>2º Semestre</option>
-                </select>
+                <Select
+                  value={String(form.period)}
+                  onChange={(val) => setForm({ ...form, period: Number(val) })}
+                  sheetTitle="Período"
+                  options={[
+                    { value: "1", label: "1º Semestre" },
+                    { value: "2", label: "2º Semestre" },
+                  ]}
+                />
               </div>
             </div>
             <Button type="submit" size="sm" isLoading={saving} className="w-full">
@@ -215,7 +214,7 @@ export function ManageSemestersModal({
                   <button
                     type="button"
                     onClick={() => startEdit(semester)}
-                    className="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer"
+                    className="p-2 text-gray-400 hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors cursor-pointer"
                     title="Editar semestre"
                   >
                     <Pencil size={16} />

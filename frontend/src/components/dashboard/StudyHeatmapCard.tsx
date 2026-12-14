@@ -9,10 +9,10 @@ interface StudyHeatmapCardProps {
 
 const LEVEL_CLASSES: Record<number, string> = {
   0: "bg-gray-100 border-gray-200",
-  1: "bg-indigo-200 border-indigo-200",
-  2: "bg-indigo-400 border-indigo-400",
-  3: "bg-indigo-600 border-indigo-600",
-  4: "bg-indigo-800 border-indigo-800",
+  1: "bg-brand-200 border-brand-200",
+  2: "bg-brand-400 border-brand-400",
+  3: "bg-brand-600 border-brand-600",
+  4: "bg-brand-800 border-brand-800",
 };
 
 export function StudyHeatmapCard({ days }: StudyHeatmapCardProps) {
@@ -29,10 +29,10 @@ export function StudyHeatmapCard({ days }: StudyHeatmapCardProps) {
     <Card className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <CalendarCheck2 className="text-indigo-600" size={20} />
+          <CalendarCheck2 className="text-brand-600" size={20} />
           <div>
             <h3 className="text-lg font-bold text-gray-900">
-              Consistência de Estudos (Últimos 90 dias)
+              Consistência dos últimos 90 dias
             </h3>
             <p className="text-xs text-gray-500">
               {activeDaysCount}{" "}

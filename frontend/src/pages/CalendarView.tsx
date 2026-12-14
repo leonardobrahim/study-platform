@@ -187,9 +187,9 @@ export function CalendarView() {
   return (
     <div className="max-w-7xl mx-auto space-y-5 pb-12">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center bg-white p-4 md:p-6 rounded-xl shadow-sm border border-gray-100 gap-4">
+      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center bg-white p-4 md:p-6 rounded-2xl shadow-card ring-1 ring-gray-900/5 gap-4">
         <div className="flex items-center gap-3">
-          <div className="bg-indigo-100 p-3 rounded-lg text-indigo-600 shrink-0">
+          <div className="bg-brand-100 p-3 rounded-lg text-brand-600 shrink-0">
             <CalendarIcon size={24} />
           </div>
           <div>
@@ -217,11 +217,11 @@ export function CalendarView() {
               </button>
 
               {showExportMenu && (
-                <div className="absolute left-0 lg:left-auto lg:right-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-gray-200 py-1.5 z-30">
+                <div className="absolute left-0 lg:left-auto lg:right-0 mt-2 w-56 bg-white rounded-2xl shadow-pop ring-1 ring-gray-900/5 py-1.5 z-30">
                   <button
                     type="button"
                     onClick={handleExportCsv}
-                    className="w-full px-3.5 py-2.5 text-left text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-2.5 cursor-pointer"
+                    className="w-full px-3.5 py-2.5 text-left text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 flex items-center gap-2.5 cursor-pointer"
                   >
                     <FileSpreadsheet size={16} className="text-emerald-600" />
                     <div>
@@ -234,7 +234,7 @@ export function CalendarView() {
                   <button
                     type="button"
                     onClick={handleExportPdf}
-                    className="w-full px-3.5 py-2.5 text-left text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-2.5 cursor-pointer"
+                    className="w-full px-3.5 py-2.5 text-left text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 flex items-center gap-2.5 cursor-pointer"
                   >
                     <FileText size={16} className="text-rose-600" />
                     <div>
@@ -247,9 +247,9 @@ export function CalendarView() {
                   <button
                     type="button"
                     onClick={() => void handleExportIcs()}
-                    className="w-full px-3.5 py-2.5 text-left text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-2.5 cursor-pointer"
+                    className="w-full px-3.5 py-2.5 text-left text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 flex items-center gap-2.5 cursor-pointer"
                   >
-                    <CalendarIcon size={16} className="text-indigo-600" />
+                    <CalendarIcon size={16} className="text-brand-600" />
                     <div>
                       <p className="font-semibold">Agenda (.ics)</p>
                       <p className="text-[11px] text-gray-400">
@@ -264,7 +264,7 @@ export function CalendarView() {
             <button
               type="button"
               onClick={handleToday}
-              className="px-3.5 py-2 text-sm font-medium text-indigo-600 bg-indigo-50 rounded-lg hover:bg-indigo-100 transition cursor-pointer"
+              className="px-3.5 py-2 text-sm font-medium text-brand-600 bg-brand-50 rounded-lg hover:bg-brand-100 transition cursor-pointer"
             >
               Hoje
             </button>
@@ -296,7 +296,7 @@ export function CalendarView() {
 
       {/* Mobile Compact Month + Full Event List (no horizontal overflow) */}
       <div className="md:hidden space-y-4">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-3">
+        <div className="bg-white rounded-2xl shadow-card ring-1 ring-gray-900/5 p-3">
           <div className="grid grid-cols-7 mb-2">
             {WEEK_DAYS.map((day) => (
               <div
@@ -330,9 +330,9 @@ export function CalendarView() {
                   }}
                   className={`h-11 rounded-lg flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
                     isSelected
-                      ? "bg-indigo-600 text-white font-bold"
+                      ? "bg-brand-600 text-white font-bold"
                       : isToday
-                        ? "bg-indigo-50 text-indigo-700 font-bold"
+                        ? "bg-brand-50 text-brand-700 font-bold"
                         : "hover:bg-gray-50 text-gray-700"
                   }`}
                 >
@@ -345,7 +345,7 @@ export function CalendarView() {
                         style={{
                           backgroundColor: isSelected
                             ? "#ffffff"
-                            : ev.color || "#4f46e5",
+                            : ev.color || "#0f766e",
                         }}
                       />
                     ))}
@@ -369,7 +369,7 @@ export function CalendarView() {
                 onClick={() => setMobileScope("day")}
                 className={`px-2.5 py-1 rounded-md font-semibold cursor-pointer ${
                   mobileScope === "day"
-                    ? "bg-indigo-600 text-white"
+                    ? "bg-brand-600 text-white"
                     : "text-gray-600"
                 }`}
               >
@@ -380,7 +380,7 @@ export function CalendarView() {
                 onClick={() => setMobileScope("month")}
                 className={`px-2.5 py-1 rounded-md font-semibold cursor-pointer ${
                   mobileScope === "month"
-                    ? "bg-indigo-600 text-white"
+                    ? "bg-brand-600 text-white"
                     : "text-gray-600"
                 }`}
               >
@@ -390,7 +390,7 @@ export function CalendarView() {
           </div>
 
           {mobileEvents.length === 0 ? (
-            <div className="bg-white rounded-xl border border-gray-100 p-6 text-center text-sm text-gray-500">
+            <div className="bg-white rounded-2xl shadow-card ring-1 ring-gray-900/5 p-6 text-center text-sm text-gray-500">
               {mobileScope === "day"
                 ? "Nenhum evento neste dia."
                 : "Nenhum evento neste mês."}
@@ -398,12 +398,12 @@ export function CalendarView() {
           ) : (
             <div className="space-y-2.5">
               {mobileEvents.map((event) => {
-                const color = event.color || "#4f46e5";
+                const color = event.color || "#0f766e";
                 const dt = new Date(event.date);
                 return (
                   <div
                     key={event.id}
-                    className="bg-white rounded-xl border border-gray-200 p-3.5 shadow-sm flex items-start justify-between gap-3"
+                    className="bg-white rounded-2xl ring-1 ring-gray-900/5 p-3.5 shadow-card flex items-start justify-between gap-3"
                     style={{ borderLeftWidth: "4px", borderLeftColor: color }}
                   >
                     <div className="min-w-0 flex-1 space-y-1">
@@ -456,7 +456,7 @@ export function CalendarView() {
       </div>
 
       {/* Desktop Calendar Grid */}
-      <div className="hidden md:block bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="hidden md:block bg-white rounded-2xl shadow-card ring-1 ring-gray-900/5 overflow-hidden">
         <div className="grid grid-cols-7 border-b border-gray-200 bg-gray-50">
           {WEEK_DAYS.map((day) => (
             <div
@@ -492,7 +492,7 @@ export function CalendarView() {
                   <span
                     className={`w-7 h-7 flex items-center justify-center rounded-full text-sm font-medium ${
                       isToday
-                        ? "bg-indigo-600 text-white"
+                        ? "bg-brand-600 text-white"
                         : "text-gray-700"
                     }`}
                   >

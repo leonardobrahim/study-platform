@@ -23,7 +23,7 @@ const typeStyles: Record<
     icon: AlertTriangle,
   },
   info: {
-    container: "bg-white border-indigo-200 text-gray-900",
+    container: "bg-white border-brand-200 text-gray-900",
     icon: Info,
   },
 };
@@ -32,7 +32,7 @@ const iconColorClasses: Record<ToastType, string> = {
   success: "text-green-600",
   error: "text-red-600",
   warning: "text-yellow-600",
-  info: "text-indigo-600",
+  info: "text-brand-600",
 };
 
 export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
@@ -49,7 +49,7 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
         return (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-start gap-3 p-3.5 rounded-xl border shadow-lg transition-all ${style.container}`}
+            className={`pointer-events-auto flex items-start gap-3 p-3.5 rounded-2xl border shadow-pop transition-all animate-rise ${style.container}`}
           >
             <Icon
               size={18}

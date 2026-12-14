@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 
 export type BadgeVariant =
   | "neutral"
-  | "indigo"
+  | "brand"
+  | "accent"
   | "success"
   | "warning"
   | "danger"
@@ -16,11 +17,12 @@ interface BadgeProps {
 
 const variantClasses: Record<BadgeVariant, string> = {
   neutral: "bg-gray-100 text-gray-700",
-  indigo: "bg-indigo-100 text-indigo-700",
+  brand: "bg-brand-100 text-brand-700",
+  accent: "bg-accent-100 text-accent-700",
   success: "bg-green-100 text-green-700",
-  warning: "bg-yellow-100 text-yellow-800",
+  warning: "bg-accent-100 text-accent-700",
   danger: "bg-red-100 text-red-700",
-  info: "bg-blue-100 text-blue-700",
+  info: "bg-sky-100 text-sky-700",
 };
 
 export function Badge({
@@ -30,7 +32,7 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-md ${variantClasses[variant]} ${className}`}
+      className={`inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full ${variantClasses[variant]} ${className}`}
     >
       {children}
     </span>

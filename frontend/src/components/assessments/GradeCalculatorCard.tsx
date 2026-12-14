@@ -76,7 +76,7 @@ export function GradeCalculatorCard({
   return (
     <Card className="space-y-4">
       <div className="flex items-center gap-2">
-        <Calculator className="text-indigo-600" size={20} />
+        <Calculator className="text-brand-600" size={20} />
         <div>
           <h2 className="text-lg font-bold text-gray-900">
             Calculadora de Notas
@@ -135,7 +135,7 @@ export function GradeCalculatorCard({
                 <span className="text-gray-600">
                   Média parcial ({item.gradedCount}/{item.totalCount} notas):
                 </span>
-                <span className="font-bold text-indigo-700 text-base">
+                <span className="font-bold text-brand-700 text-base">
                   {item.partialAverage !== null
                     ? item.partialAverage.toFixed(2)
                     : "—"}
@@ -149,7 +149,7 @@ export function GradeCalculatorCard({
                       ? "bg-green-50 text-green-700"
                       : guidanceTone === "warning"
                         ? "bg-amber-50 text-amber-800"
-                        : "bg-indigo-50 text-indigo-700"
+                        : "bg-brand-50 text-brand-700"
                   }`}
                 >
                   {guidanceTone === "success" ? (

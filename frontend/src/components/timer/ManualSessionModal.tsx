@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Calendar, Clock } from "lucide-react";
 import type { Subject } from "../../types/subject";
-import { Button, Modal } from "../ui";
+import { getSubjectColor } from "../../utils/subjectColors";
+import { Button, Modal, Select } from "../ui";
 
 export interface ManualSessionPayload {
   subject_id: string;
@@ -64,7 +65,7 @@ export function ManualSessionModal({
       isOpen={isOpen}
       onClose={onClose}
       title="Registrar Sessão Manual"
-      icon={<Clock className="text-indigo-600" size={22} />}
+      icon={<Clock className="text-brand-600" size={22} />}
     >
       {error && (
         <div className="bg-red-50 text-red-600 p-3 rounded-lg text-sm mb-4">
@@ -77,19 +78,17 @@ export function ManualSessionModal({
           <label className="block text-sm font-medium text-gray-700 mb-1">
             Disciplina *
           </label>
-          <select
+          <Select
             value={subjectId}
-            onChange={(e) => setSubjectId(e.target.value)}
-            required
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm"
-          >
-            <option value="">Selecione uma disciplina...</option>
-            {subjects.map((subject) => (
-              <option key={subject.id} value={subject.id}>
-                {subject.name}
-              </option>
-            ))}
-          </select>
+            onChange={setSubjectId}
+            sheetTitle="Selecione uma disciplina"
+            placeholder="Selecione uma disciplina..."
+            options={subjects.map((subject) => ({
+              value: subject.id,
+              label: subject.name,
+              dotColor: getSubjectColor(subject.color),
+            }))}
+          />
         </div>
 
         <div>
@@ -104,7 +103,7 @@ export function ManualSessionModal({
                 onClick={() => setMinutes(mins)}
                 className={`flex-1 py-1.5 text-xs font-semibold rounded-md border transition-all cursor-pointer ${
                   minutes === mins
-                    ? "bg-indigo-50 border-indigo-500 text-indigo-700"
+                    ? "bg-brand-50 border-brand-500 text-brand-700"
                     : "border-gray-200 text-gray-600 hover:bg-gray-50"
                 }`}
               >
@@ -119,7 +118,7 @@ export function ManualSessionModal({
             value={minutes}
             onChange={(e) => setMinutes(Number(e.target.value))}
             required
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none text-sm"
             placeholder="Ex: 60"
           />
         </div>
@@ -133,7 +132,7 @@ export function ManualSessionModal({
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none text-sm"
           />
         </div>
 
@@ -145,7 +144,7 @@ export function ManualSessionModal({
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             rows={2}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm resize-none"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none text-sm resize-none"
             placeholder="Ex: Resolução de exercícios do capítulo 3..."
           />
         </div>

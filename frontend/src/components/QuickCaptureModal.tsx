@@ -7,7 +7,8 @@ import type { Subject } from "../types/subject";
 import { useSemester } from "../hooks/useSemester";
 import { useToast } from "../hooks/useToast";
 import { dateAndTimeToIso } from "../utils/date";
-import { Button, Modal } from "./ui";
+import { getSubjectColor } from "../utils/subjectColors";
+import { Button, Modal, Select } from "./ui";
 
 interface QuickCaptureModalProps {
   isOpen: boolean;
@@ -104,7 +105,7 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
       onClose={onClose}
       title="Nova Atividade"
       subtitle="Atalho global (Ctrl + K) para criar uma tarefa ou avaliação de qualquer tela."
-      icon={<Zap className="text-indigo-600" size={20} />}
+      icon={<Zap className="text-brand-600" size={20} />}
     >
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-2 bg-gray-100 p-1 rounded-xl">
@@ -113,7 +114,7 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
             onClick={() => setKind("TASK")}
             className={`flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
               kind === "TASK"
-                ? "bg-white text-indigo-600 shadow-sm"
+                ? "bg-white text-brand-600 shadow-sm"
                 : "text-gray-600 hover:text-gray-900"
             }`}
           >
@@ -125,7 +126,7 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
             onClick={() => setKind("ASSESSMENT")}
             className={`flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
               kind === "ASSESSMENT"
-                ? "bg-white text-indigo-600 shadow-sm"
+                ? "bg-white text-brand-600 shadow-sm"
                 : "text-gray-600 hover:text-gray-900"
             }`}
           >
@@ -150,7 +151,7 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
                   ? "Ex: Resolver lista 4 de Cálculo"
                   : "Ex: Prova P2"
               }
-              className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
+              className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none"
             />
           </div>
 
@@ -158,21 +159,22 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Disciplina {kind === "ASSESSMENT" ? "*" : "(opcional)"}
             </label>
-            <select
-              required={kind === "ASSESSMENT"}
+            <Select
               value={subjectId}
-              onChange={(e) => setSubjectId(e.target.value)}
-              className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
-            >
-              <option value="">
-                {kind === "TASK" ? "Nenhuma" : "Selecione uma disciplina..."}
-              </option>
-              {subjects.map((subject) => (
-                <option key={subject.id} value={subject.id}>
-                  {subject.name}
-                </option>
-              ))}
-            </select>
+              onChange={setSubjectId}
+              sheetTitle="Selecione uma disciplina"
+              placeholder={
+                kind === "TASK" ? "Nenhuma" : "Selecione uma disciplina..."
+              }
+              options={[
+                ...(kind === "TASK" ? [{ value: "", label: "Nenhuma" }] : []),
+                ...subjects.map((subject) => ({
+                  value: subject.id,
+                  label: subject.name,
+                  dotColor: getSubjectColor(subject.color),
+                })),
+              ]}
+            />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -184,7 +186,7 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none"
               />
             </div>
             <div>
@@ -196,7 +198,7 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
                 value={time}
                 disabled={!date}
                 onChange={(e) => setTime(e.target.value)}
-                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none disabled:bg-gray-100 disabled:cursor-not-allowed"
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none disabled:bg-gray-100 disabled:cursor-not-allowed"
               />
             </div>
 
@@ -205,35 +207,35 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Prioridade
                 </label>
-                <select
+                <Select
                   value={priority}
-                  onChange={(e) =>
-                    setPriority(
-                      e.target.value as "LOW" | "MEDIUM" | "HIGH",
-                    )
+                  onChange={(val) =>
+                    setPriority(val as "LOW" | "MEDIUM" | "HIGH")
                   }
-                  className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
-                >
-                  <option value="LOW">Baixa</option>
-                  <option value="MEDIUM">Média</option>
-                  <option value="HIGH">Alta</option>
-                </select>
+                  sheetTitle="Prioridade"
+                  options={[
+                    { value: "LOW", label: "Baixa", dotColor: "#0284c7" },
+                    { value: "MEDIUM", label: "Média", dotColor: "#d97706" },
+                    { value: "HIGH", label: "Alta", dotColor: "#e11d48" },
+                  ]}
+                />
               </div>
             ) : (
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Tipo
                 </label>
-                <select
+                <Select
                   value={assessmentType}
-                  onChange={(e) =>
-                    setAssessmentType(e.target.value as "PROVA" | "TRABALHO")
+                  onChange={(val) =>
+                    setAssessmentType(val as "PROVA" | "TRABALHO")
                   }
-                  className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
-                >
-                  <option value="PROVA">Prova</option>
-                  <option value="TRABALHO">Trabalho</option>
-                </select>
+                  sheetTitle="Tipo de avaliação"
+                  options={[
+                    { value: "PROVA", label: "Prova" },
+                    { value: "TRABALHO", label: "Trabalho" },
+                  ]}
+                />
               </div>
             )}
           </div>
