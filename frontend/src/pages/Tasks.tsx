@@ -175,7 +175,7 @@ export function Tasks() {
             <TaskSection
               title="Hoje"
               tasks={todayTasks}
-              colorClass="text-indigo-600"
+              colorClass="text-brand-600"
               onToggleStatus={toggleTaskStatus}
               onEdit={openEditModal}
               onDelete={handleDeleteTask}

@@ -28,7 +28,7 @@ export function StudyCharts({
     name: item.subject_name,
     value: Math.floor(item.time_seconds / 60),
     seconds: item.time_seconds,
-    color: item.color || "#4f46e5",
+    color: item.color || "#0f766e",
   }));
 
   const barData = studyTimeLast7Days.map((item) => ({
@@ -42,7 +42,7 @@ export function StudyCharts({
       <Card className="flex flex-col justify-between">
         <div className="flex justify-between items-center mb-2">
           <h3 className="text-lg font-bold text-gray-900">
-            Tempo por Disciplina
+            Onde o seu tempo foi
           </h3>
           <span className="text-xs text-gray-400 font-medium">
             {pieData.length}{" "}
@@ -118,10 +118,10 @@ export function StudyCharts({
       <Card className="flex flex-col justify-between">
         <div className="flex justify-between items-center mb-2">
           <h3 className="text-lg font-bold text-gray-900">
-            Ritmo de Estudos (Últimos 7 dias)
+            Ritmo da semana
           </h3>
           <span className="text-xs text-gray-400 font-medium">
-            tempo diário
+            últimos 7 dias
           </span>
         </div>
 
@@ -162,13 +162,13 @@ export function StudyCharts({
                   "Tempo Estudado",
                 ]}
               />
-              <Bar dataKey="value" fill="#4f46e5" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="value" fill="#0f766e" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
         <div className="mt-4 pt-3 border-t border-gray-100 text-xs text-gray-400 text-center">
-          Mantenha a frequência de estudos para não quebrar sua sequência!
+          Pouco por dia vence muito de uma vez só. Mantenha o ritmo!
         </div>
       </Card>
     </div>

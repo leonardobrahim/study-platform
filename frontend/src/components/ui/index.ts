@@ -6,3 +6,6 @@ export type { BadgeVariant } from "./Badge";
 export { Card } from "./Card";
 export { Skeleton, PageSkeleton } from "./Skeleton";
 export { EmptyState } from "./EmptyState";
+export { BrandLogo, BrandMark } from "./BrandLogo";
+export { Select } from "./Select";
+export type { SelectOption } from "./Select";

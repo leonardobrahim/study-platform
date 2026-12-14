@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Play, RefreshCw, Sparkles } from "lucide-react";
+import { Flame, Play, RefreshCw, Sparkles } from "lucide-react";
 import { dashboardService } from "../services/dashboardService";
 import { authService } from "../services/authService";
 import type { DashboardData } from "../types/dashboard";
+import { useAuth } from "../hooks/useAuth";
 import { useSemester } from "../hooks/useSemester";
 import { useToast } from "../hooks/useToast";
+import { computeStudyStreak, formatLongDate, getGreeting } from "../utils/greeting";
 import { Button, Card, EmptyState, PageSkeleton } from "../components/ui";
 import { DashboardKpiCards } from "../components/dashboard/DashboardKpiCards";
 import { StudyQueueCard } from "../components/dashboard/StudyQueueCard";
@@ -16,6 +18,7 @@ import { SubjectProgressList } from "../components/dashboard/SubjectProgressList
 
 export function Dashboard() {
   const toast = useToast();
+  const { user } = useAuth();
   const { refreshSemesters } = useSemester();
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -29,7 +32,7 @@ export function Dashboard() {
       const summary = await dashboardService.getSummary();
       setData(summary);
     } catch {
-      setError("Não foi possível carregar os dados do painel agora.");
+      setError("Não foi possível carregar os dados da sua trilha agora.");
     } finally {
       setLoading(false);
     }
@@ -43,7 +46,7 @@ export function Dashboard() {
         if (active) setData(summary);
       } catch {
         if (active) {
-          setError("Não foi possível carregar os dados do painel agora.");
+          setError("Não foi possível carregar os dados da sua trilha agora.");
         }
       } finally {
         if (active) setLoading(false);
@@ -103,29 +106,61 @@ export function Dashboard() {
     data.pending_tasks_count === 0 &&
     data.recent_sessions.length === 0;
 
+  const firstName = user?.name?.trim().split(/\s+/)[0] ?? "";
+  const streak = computeStudyStreak(data.study_heatmap ?? []);
+  const queueSize = data.study_queue?.length ?? 0;
+
+  const headline = isEmptyWorkspace
+    ? "Vamos montar a sua trilha."
+    : queueSize > 0
+      ? `Você tem ${queueSize} ${queueSize === 1 ? "item" : "itens"} na fila de estudo.`
+      : "Tudo em dia por aqui. Que tal adiantar uma revisão?";
+
   return (
-    <div className="max-w-6xl mx-auto space-y-8 pb-12">
-      <Card className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Meu Painel</h1>
-          <p className="text-gray-500">
-            Acompanhe seu desempenho e estatísticas de estudo.
-          </p>
+    <div className="max-w-6xl mx-auto space-y-6 pb-12">
+      <Card className="relative overflow-hidden">
+        <div
+          className="pointer-events-none absolute -right-10 -top-16 w-64 h-64 rounded-full bg-accent-100/60 blur-2xl"
+          aria-hidden="true"
+        />
+        <div className="relative flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-brand-600">
+              Seu plano de hoje · {formatLongDate()}
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-1">
+              {getGreeting()}
+              {firstName ? `, ${firstName}` : ""}!
+            </h1>
+            <p className="text-gray-500 mt-1">{headline}</p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            {streak > 0 && (
+              <span
+                className="inline-flex items-center gap-1.5 bg-accent-100 text-accent-700 font-bold text-sm px-3.5 py-2 rounded-full"
+                title="Dias seguidos com pelo menos uma sessão de estudo"
+              >
+                <Flame size={16} />
+                {streak} {streak === 1 ? "dia" : "dias"} seguidos
+              </span>
+            )}
+            <Link
+              to="/focus"
+              className="inline-flex items-center gap-2 bg-brand-600 text-white font-semibold px-5 py-2.5 rounded-xl shadow-sm hover:bg-brand-700 active:scale-[0.98] transition-all"
+            >
+              <Play size={18} />
+              Iniciar foco
+            </Link>
+          </div>
         </div>
-        <Link
-          to="/focus"
-          className="inline-flex items-center gap-2 bg-indigo-600 text-white font-semibold px-4 py-2.5 rounded-lg hover:bg-indigo-700 transition-colors"
-        >
-          <Play size={18} />
-          Iniciar estudo
-        </Link>
       </Card>
 
       {isEmptyWorkspace ? (
         <EmptyState
-          icon={<Sparkles size={24} />}
-          title="Bem-vindo ao StudyApp!"
-          description="Você ainda não tem disciplinas ou sessões registradas. Comece criando seu semestre e matérias ou carregue dados de demonstração para explorar o painel."
+          icon={<Sparkles size={26} />}
+          title="Bem-vindo à UniTrilha!"
+          description="Você ainda não tem disciplinas ou sessões registradas. Comece criando seu semestre e suas matérias, ou carregue dados de demonstração para explorar a sua trilha."
           action={
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link to="/subjects">

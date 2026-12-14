@@ -73,7 +73,7 @@ export function SubjectCard({
         <div className="flex items-center justify-end gap-1.5 shrink-0 pt-2 border-t border-gray-100 sm:pt-0 sm:border-t-0">
           <Link
             to={`/subjects/${subject.id}`}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-brand-600 bg-brand-50 hover:bg-brand-100 rounded-lg transition-colors"
             title="Abrir painel da disciplina"
           >
             Detalhes
@@ -82,7 +82,7 @@ export function SubjectCard({
           <button
             type="button"
             onClick={() => onEditSubject(subject)}
-            className="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer"
+            className="p-2 text-gray-400 hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors cursor-pointer"
             title="Editar disciplina"
           >
             <Pencil size={18} />
@@ -118,7 +118,7 @@ export function SubjectCard({
             <button
               type="button"
               onClick={() => onCreateTopic(subject.id)}
-              className="flex items-center gap-1 text-sm text-indigo-600 hover:text-indigo-700 font-medium cursor-pointer"
+              className="flex items-center gap-1 text-sm text-brand-600 hover:text-brand-700 font-medium cursor-pointer"
             >
               <Plus size={16} />
               Novo Conteúdo
@@ -137,7 +137,7 @@ export function SubjectCard({
                     className={`w-full flex items-center gap-3 p-4 rounded-lg border transition-all group ${
                       isCompleted
                         ? "bg-gray-100 border-gray-200"
-                        : "bg-white border-gray-200 shadow-sm hover:border-indigo-300"
+                        : "bg-white border-gray-200 shadow-sm hover:border-brand-300"
                     }`}
                   >
                     <button
@@ -151,7 +151,7 @@ export function SubjectCard({
                           size={24}
                         />
                       ) : (
-                        <Circle className="group-hover:text-indigo-500" size={24} />
+                        <Circle className="group-hover:text-brand-500" size={24} />
                       )}
                     </button>
                     <button
@@ -163,7 +163,7 @@ export function SubjectCard({
                         className={`font-medium transition-colors ${
                           isCompleted
                             ? "text-gray-500 line-through"
-                            : "text-gray-800 group-hover:text-indigo-700"
+                            : "text-gray-800 group-hover:text-brand-700"
                         }`}
                       >
                         {topic.name}
@@ -178,7 +178,7 @@ export function SubjectCard({
                       <button
                         type="button"
                         onClick={() => onEditTopic(topic)}
-                        className="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer"
+                        className="p-2 text-gray-400 hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors cursor-pointer"
                         title="Editar conteúdo"
                       >
                         <Pencil size={16} />

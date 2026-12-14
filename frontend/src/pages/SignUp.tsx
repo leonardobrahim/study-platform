@@ -1,9 +1,13 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import axios from "axios";
-import { BookOpen } from "lucide-react";
 import { Navigate, useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import { useSlowFlag } from "../hooks/useSlowFlag";
+import { AuthShell } from "../components/auth/AuthShell";
+import { PasswordField } from "../components/auth/PasswordField";
+import { Button } from "../components/ui";
+import { describeAuthError } from "../utils/authErrors";
+import { inputClass, labelClass } from "../utils/formStyles";
 
 export function SignUp() {
   const { isAuthenticated, signUp } = useAuth();
@@ -13,6 +17,7 @@ export function SignUp() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const isSlow = useSlowFlag(loading);
   const navigate = useNavigate();
 
   if (isAuthenticated) {
@@ -39,13 +44,11 @@ export function SignUp() {
       await signUp(name, email, password);
       navigate("/dashboard");
     } catch (err: unknown) {
-      const detail = axios.isAxiosError(err)
-        ? err.response?.data?.detail
-        : null;
       setError(
-        typeof detail === "string"
-          ? detail
-          : "Não foi possível criar sua conta. Tente novamente.",
+        describeAuthError(
+          err,
+          "Não foi possível criar sua conta. Tente novamente.",
+        ),
       );
     } finally {
       setLoading(false);
@@ -53,100 +56,106 @@ export function SignUp() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
-      <div className="bg-white p-8 rounded-xl shadow-lg w-full max-w-md border border-gray-100">
-        <div className="flex flex-col items-center justify-center mb-8">
-          <div className="bg-indigo-100 p-3 rounded-full mb-4">
-            <BookOpen className="w-8 h-8 text-indigo-600" />
-          </div>
-          <h1 className="text-2xl font-bold text-gray-900">Criar Conta</h1>
-          <p className="text-gray-500 text-sm mt-1">
-            Comece a organizar seus estudos
-          </p>
-        </div>
-
-        {error && (
-          <div className="bg-red-50 text-red-600 p-3 rounded-lg text-sm mb-4 text-center">
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSignUp} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Nome
-            </label>
-            <input
-              type="text"
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
-              placeholder="Seu nome"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              E-mail
-            </label>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
-              placeholder="seu@email.com"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Senha
-            </label>
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
-              placeholder="••••••••"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Confirmar senha
-            </label>
-            <input
-              type="password"
-              required
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
-              placeholder="••••••••"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-indigo-600 text-white font-semibold py-2.5 px-4 rounded-lg hover:bg-indigo-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-          >
-            {loading ? "Criando conta..." : "Criar conta"}
-          </button>
-        </form>
-
-        <p className="text-center text-sm text-gray-500 mt-6">
+    <AuthShell
+      title="Comece a sua trilha"
+      subtitle="Crie sua conta em menos de um minuto."
+      footer={
+        <p className="text-gray-500">
           Já tem uma conta?{" "}
           <Link
             to="/login"
-            className="text-indigo-600 font-medium hover:underline"
+            className="text-brand-600 font-bold hover:underline"
           >
             Entrar
           </Link>
         </p>
-      </div>
-    </div>
+      }
+    >
+      {error && (
+        <div
+          role="alert"
+          className="bg-red-50 text-red-700 ring-1 ring-red-100 p-3.5 rounded-xl text-sm mb-5"
+        >
+          {error}
+        </div>
+      )}
+
+      {isSlow && !error && (
+        <div
+          role="status"
+          className="bg-accent-50 text-accent-700 ring-1 ring-accent-200 p-3.5 rounded-xl text-sm mb-5"
+        >
+          Acordando o servidor... na primeira visita do dia isso pode levar até
+          1 minuto.
+        </div>
+      )}
+
+      <form onSubmit={handleSignUp} className="space-y-4">
+        <div>
+          <label htmlFor="signup-name" className={labelClass}>
+            Nome
+          </label>
+          <input
+            id="signup-name"
+            type="text"
+            required
+            autoComplete="name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className={inputClass}
+            placeholder="Como podemos te chamar?"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="signup-email" className={labelClass}>
+            E-mail
+          </label>
+          <input
+            id="signup-email"
+            type="email"
+            required
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className={inputClass}
+            placeholder="voce@universidade.edu.br"
+          />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label htmlFor="signup-password" className={labelClass}>
+              Senha
+            </label>
+            <PasswordField
+              id="signup-password"
+              required
+              autoComplete="new-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Mín. 6 caracteres"
+            />
+          </div>
+          <div>
+            <label htmlFor="signup-confirm" className={labelClass}>
+              Confirmar senha
+            </label>
+            <PasswordField
+              id="signup-confirm"
+              required
+              autoComplete="new-password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              placeholder="Repita a senha"
+            />
+          </div>
+        </div>
+
+        <Button type="submit" size="lg" isLoading={loading} className="w-full">
+          {loading ? "Criando conta..." : "Criar minha conta"}
+        </Button>
+      </form>
+    </AuthShell>
   );
 }

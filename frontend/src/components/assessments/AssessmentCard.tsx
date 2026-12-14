@@ -37,7 +37,7 @@ export function AssessmentCard({
   return (
     <Card
       padding="sm"
-      className="p-5 border-gray-200 hover:border-indigo-300 hover:shadow-md transition-all flex flex-col gap-3"
+      className="p-5 border-gray-200 hover:border-brand-300 hover:shadow-md transition-all flex flex-col gap-3"
     >
       <div className="flex justify-between items-start gap-2">
         <div className="min-w-0">
@@ -76,8 +76,10 @@ export function AssessmentCard({
           {assessment.date && (
             <span className="flex items-center gap-1 text-sm text-gray-500 mt-1">
               <Calendar size={14} />
-              {new Date(assessment.date).toLocaleDateString("pt-BR", {
-                timeZone: "UTC",
+              {new Date(assessment.date).toLocaleDateString("pt-BR")} às{" "}
+              {new Date(assessment.date).toLocaleTimeString("pt-BR", {
+                hour: "2-digit",
+                minute: "2-digit",
               })}
             </span>
           )}
@@ -86,7 +88,7 @@ export function AssessmentCard({
           <button
             type="button"
             onClick={() => onEdit(assessment)}
-            className="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer"
+            className="p-2 text-gray-400 hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors cursor-pointer"
             title="Editar"
           >
             <Pencil size={18} />
@@ -107,7 +109,7 @@ export function AssessmentCard({
           <span className="text-xs font-semibold text-gray-500 flex items-center gap-1">
             <FileText size={14} /> Conteúdos ({assessment.topics.length})
           </span>
-          <span className="text-xs font-bold flex items-center gap-1 text-indigo-600">
+          <span className="text-xs font-bold flex items-center gap-1 text-brand-600">
             <Target size={14} /> Preparação: {prep}%
           </span>
         </div>
@@ -115,7 +117,7 @@ export function AssessmentCard({
         <div className="w-full bg-gray-200 rounded-full h-1.5 mb-3">
           <div
             className={`h-1.5 rounded-full transition-all ${
-              prep === 100 ? "bg-green-500" : "bg-indigo-600"
+              prep === 100 ? "bg-green-500" : "bg-brand-600"
             }`}
             style={{ width: `${prep}%` }}
           />

@@ -18,12 +18,12 @@ export function DashboardLists({
       <Card>
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <CheckSquare className="text-indigo-600" size={20} />
+            <CheckSquare className="text-brand-600" size={20} />
             <h3 className="text-lg font-bold text-gray-900">Próximas Tarefas</h3>
           </div>
           <Link
             to="/tasks"
-            className="text-xs font-semibold text-indigo-600 hover:underline"
+            className="text-xs font-semibold text-brand-600 hover:underline"
           >
             Ver todas
           </Link>
@@ -56,14 +56,14 @@ export function DashboardLists({
       <Card>
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <History className="text-indigo-600" size={20} />
+            <History className="text-brand-600" size={20} />
             <h3 className="text-lg font-bold text-gray-900">
               Sessões Recentes
             </h3>
           </div>
           <Link
             to="/focus?tab=history"
-            className="text-xs font-semibold text-indigo-600 hover:underline"
+            className="text-xs font-semibold text-brand-600 hover:underline"
           >
             Ver histórico
           </Link>
@@ -88,7 +88,7 @@ export function DashboardLists({
                     {new Date(session.start_time).toLocaleDateString("pt-BR")}
                   </p>
                 </div>
-                <span className="text-sm font-bold text-indigo-600 shrink-0">
+                <span className="text-sm font-bold text-brand-600 shrink-0">
                   {session.duration
                     ? formatTimeShort(session.duration)
                     : "Em andamento"}

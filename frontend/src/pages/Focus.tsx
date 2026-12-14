@@ -119,19 +119,19 @@ export function Focus() {
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Foco</h1>
           <p className="text-gray-500">
-            Cronômetro persistente e histórico completo de sessões.
+            Hora de focar: o cronômetro te acompanha em qualquer tela do app.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
-          <div className="flex items-center gap-2 bg-indigo-50 text-indigo-700 font-bold px-3.5 py-2 rounded-lg text-sm">
+          <div className="flex items-center gap-2 bg-brand-50 text-brand-700 font-bold px-3.5 py-2 rounded-lg text-sm">
             <Clock size={16} />
             {formatTotalDuration(totalSeconds)} estudadas
           </div>
           <Button
             variant="secondary"
             onClick={() => setShowManualModal(true)}
-            className="text-indigo-600 bg-indigo-50 hover:bg-indigo-100 border-indigo-100"
+            className="text-brand-600 bg-brand-50 hover:bg-brand-100 border-brand-100"
           >
             <PlusCircle size={18} />
             Registrar Manual
@@ -139,13 +139,13 @@ export function Focus() {
         </div>
       </Card>
 
-      <div className="inline-flex bg-white p-1 rounded-xl border border-gray-200 shadow-sm">
+      <div className="inline-flex bg-white p-1 rounded-2xl shadow-card ring-1 ring-gray-900/5">
         <button
           type="button"
           onClick={() => setSearchParams({})}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
             activeTab === "timer"
-              ? "bg-indigo-600 text-white"
+              ? "bg-brand-600 text-white"
               : "text-gray-600 hover:bg-gray-50"
           }`}
         >
@@ -157,7 +157,7 @@ export function Focus() {
           onClick={() => setSearchParams({ tab: "history" })}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
             activeTab === "history"
-              ? "bg-indigo-600 text-white"
+              ? "bg-brand-600 text-white"
               : "text-gray-600 hover:bg-gray-50"
           }`}
         >
@@ -191,7 +191,7 @@ export function Focus() {
                 <button
                   type="button"
                   onClick={() => setSearchParams({ tab: "history" })}
-                  className="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-brand-600 hover:underline cursor-pointer"
                 >
                   Ver histórico completo
                 </button>

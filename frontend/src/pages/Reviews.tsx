@@ -34,7 +34,7 @@ const DIFFICULTY_OPTIONS: {
     label: "Médio",
     hint: "Próximo intervalo",
     className:
-      "bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100",
+      "bg-brand-50 text-brand-700 border-brand-200 hover:bg-brand-100",
   },
   {
     value: "HARD",
@@ -126,7 +126,7 @@ export function Reviews() {
 
   function renderReviewCard(review: Review, isOverdue: boolean) {
     const subject = review.topic.subject;
-    const subjectColor = subject ? getSubjectColor(subject.color) : "#4f46e5";
+    const subjectColor = subject ? getSubjectColor(subject.color) : "#0f766e";
     const isBusy = completingId === review.id;
 
     return (
@@ -284,7 +284,7 @@ export function Reviews() {
           {upcoming.length > 0 && (
             <section className="space-y-4">
               <div className="flex items-center gap-2 text-gray-900">
-                <Calendar size={20} className="text-indigo-600" />
+                <Calendar size={20} className="text-brand-600" />
                 <h2 className="text-lg font-bold">Próximas</h2>
                 <span className="bg-gray-100 text-gray-700 text-xs py-1 px-2 rounded-full font-semibold">
                   {upcoming.length}

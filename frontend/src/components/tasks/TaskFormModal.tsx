@@ -3,7 +3,13 @@ import { topicService } from "../../services/topicService";
 import type { TaskPayload } from "../../services/taskService";
 import type { Subject, Topic } from "../../types/subject";
 import type { Task } from "../../types/task";
-import { Button, Modal } from "../ui";
+import {
+  dateAndTimeToIso,
+  isoToDateInput,
+  isoToTimeInput,
+} from "../../utils/date";
+import { getSubjectColor } from "../../utils/subjectColors";
+import { Button, Modal, Select } from "../ui";
 
 interface TaskFormModalProps {
   isOpen: boolean;
@@ -18,6 +24,7 @@ interface TaskFormState {
   title: string;
   description: string;
   due_date: string;
+  due_time: string;
   estimated_duration: string;
   priority: "LOW" | "MEDIUM" | "HIGH";
   status: "PENDING" | "COMPLETED";
@@ -33,7 +40,8 @@ function getInitialForm(
     return {
       title: editingTask.title,
       description: editingTask.description ?? "",
-      due_date: editingTask.due_date ? editingTask.due_date.slice(0, 10) : "",
+      due_date: isoToDateInput(editingTask.due_date),
+      due_time: isoToTimeInput(editingTask.due_date),
       estimated_duration: editingTask.estimated_duration
         ? String(editingTask.estimated_duration)
         : "",
@@ -47,6 +55,7 @@ function getInitialForm(
     title: "",
     description: "",
     due_date: "",
+    due_time: "",
     estimated_duration: "",
     priority: "MEDIUM",
     status: "PENDING",
@@ -100,7 +109,7 @@ export function TaskFormModal({
         {
           title: form.title,
           description: form.description || null,
-          due_date: form.due_date || null,
+          due_date: dateAndTimeToIso(form.due_date, form.due_time),
           estimated_duration: form.estimated_duration
             ? Number(form.estimated_duration)
             : null,
@@ -141,7 +150,7 @@ export function TaskFormModal({
             required
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value })}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-colors"
             placeholder="Ex: Lista de exercícios SQL"
           />
         </div>
@@ -154,7 +163,7 @@ export function TaskFormModal({
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
             rows={2}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors resize-none"
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-colors resize-none"
           />
         </div>
 
@@ -162,42 +171,45 @@ export function TaskFormModal({
           <label className="block text-sm font-medium text-gray-700 mb-1">
             Disciplina
           </label>
-          <select
+          <Select
             value={form.subject_id}
-            onChange={(e) =>
-              setForm({ ...form, subject_id: e.target.value, topic_id: "" })
+            onChange={(val) =>
+              setForm({ ...form, subject_id: val, topic_id: "" })
             }
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
-          >
-            <option value="">Nenhuma</option>
-            {subjects.map((subject) => (
-              <option key={subject.id} value={subject.id}>
-                {subject.name}
-              </option>
-            ))}
-          </select>
+            sheetTitle="Disciplina"
+            placeholder="Nenhuma"
+            options={[
+              { value: "", label: "Nenhuma" },
+              ...subjects.map((subject) => ({
+                value: subject.id,
+                label: subject.name,
+                dotColor: getSubjectColor(subject.color),
+              })),
+            ]}
+          />
         </div>
 
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
             Conteúdo
           </label>
-          <select
+          <Select
             value={form.topic_id}
-            onChange={(e) => setForm({ ...form, topic_id: e.target.value })}
+            onChange={(val) => setForm({ ...form, topic_id: val })}
             disabled={!form.subject_id}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors disabled:bg-gray-100 disabled:cursor-not-allowed"
-          >
-            <option value="">Nenhum</option>
-            {topics.map((topic) => (
-              <option key={topic.id} value={topic.id}>
-                {topic.name}
-              </option>
-            ))}
-          </select>
+            sheetTitle="Conteúdo"
+            placeholder="Nenhum"
+            options={[
+              { value: "", label: "Nenhum" },
+              ...topics.map((topic) => ({
+                value: topic.id,
+                label: topic.name,
+              })),
+            ]}
+          />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Prazo
@@ -206,7 +218,19 @@ export function TaskFormModal({
               type="date"
               value={form.due_date}
               onChange={(e) => setForm({ ...form, due_date: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+              className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-colors"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Horário (opcional)
+            </label>
+            <input
+              type="time"
+              value={form.due_time}
+              disabled={!form.due_date}
+              onChange={(e) => setForm({ ...form, due_time: e.target.value })}
+              className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-colors disabled:bg-gray-100 disabled:cursor-not-allowed"
             />
           </div>
           <div>
@@ -220,7 +244,7 @@ export function TaskFormModal({
               onChange={(e) =>
                 setForm({ ...form, estimated_duration: e.target.value })
               }
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+              className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-colors"
               placeholder="Ex: 60"
             />
           </div>
@@ -231,20 +255,21 @@ export function TaskFormModal({
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Prioridade
             </label>
-            <select
+            <Select
               value={form.priority}
-              onChange={(e) =>
+              onChange={(val) =>
                 setForm({
                   ...form,
-                  priority: e.target.value as TaskFormState["priority"],
+                  priority: val as TaskFormState["priority"],
                 })
               }
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
-            >
-              <option value="LOW">Baixa</option>
-              <option value="MEDIUM">Média</option>
-              <option value="HIGH">Alta</option>
-            </select>
+              sheetTitle="Prioridade"
+              options={[
+                { value: "LOW", label: "Baixa", dotColor: "#0284c7" },
+                { value: "MEDIUM", label: "Média", dotColor: "#d97706" },
+                { value: "HIGH", label: "Alta", dotColor: "#e11d48" },
+              ]}
+            />
           </div>
 
           {editingTask && (
@@ -252,19 +277,20 @@ export function TaskFormModal({
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Status
               </label>
-              <select
+              <Select
                 value={form.status}
-                onChange={(e) =>
+                onChange={(val) =>
                   setForm({
                     ...form,
-                    status: e.target.value as TaskFormState["status"],
+                    status: val as TaskFormState["status"],
                   })
                 }
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
-              >
-                <option value="PENDING">Pendente</option>
-                <option value="COMPLETED">Concluída</option>
-              </select>
+                sheetTitle="Status"
+                options={[
+                  { value: "PENDING", label: "Pendente" },
+                  { value: "COMPLETED", label: "Concluída" },
+                ]}
+              />
             </div>
           )}
         </div>

@@ -46,7 +46,7 @@ export function TaskCard({
       className={`w-full flex items-start gap-4 p-4 rounded-xl border transition-all group ${
         isCompleted
           ? "bg-gray-50 border-gray-200 opacity-75 hover:opacity-100 hover:bg-gray-100"
-          : "bg-white border-gray-200 shadow-sm hover:border-indigo-300 hover:shadow-md"
+          : "bg-white border-gray-200 shadow-sm hover:border-brand-300 hover:shadow-md"
       }`}
     >
       <button
@@ -61,7 +61,7 @@ export function TaskCard({
             size={24}
           />
         ) : (
-          <Circle className="group-hover:text-indigo-500" size={24} />
+          <Circle className="group-hover:text-brand-500" size={24} />
         )}
       </button>
 
@@ -75,7 +75,7 @@ export function TaskCard({
             className={`font-bold text-lg transition-colors ${
               isCompleted
                 ? "text-gray-500 line-through"
-                : "text-gray-900 group-hover:text-indigo-700"
+                : "text-gray-900 group-hover:text-brand-700"
             }`}
           >
             {task.title}
@@ -128,7 +128,7 @@ export function TaskCard({
         <button
           type="button"
           onClick={() => onEdit(task)}
-          className="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer"
+          className="p-2 text-gray-400 hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors cursor-pointer"
           title="Editar tarefa"
         >
           <Pencil size={18} />

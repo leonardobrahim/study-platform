@@ -1,6 +1,35 @@
 export function dateInputToIso(dateStr: string): string | null {
+  return dateAndTimeToIso(dateStr);
+}
+
+export function dateAndTimeToIso(
+  dateStr: string,
+  timeStr?: string,
+): string | null {
   if (!dateStr) return null;
-  return new Date(`${dateStr}T12:00:00.000Z`).toISOString();
+  const cleanTime = timeStr && timeStr.trim() ? timeStr.trim() : "12:00";
+  const localDate = new Date(`${dateStr}T${cleanTime}:00`);
+  if (Number.isNaN(localDate.getTime())) return null;
+  return localDate.toISOString();
+}
+
+export function isoToDateInput(iso?: string | null): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+export function isoToTimeInput(iso?: string | null): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const hours = String(d.getHours()).padStart(2, "0");
+  const minutes = String(d.getMinutes()).padStart(2, "0");
+  return `${hours}:${minutes}`;
 }
 
 export function formatTimeShort(totalSeconds: number): string {

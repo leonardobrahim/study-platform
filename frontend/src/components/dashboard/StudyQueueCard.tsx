@@ -26,7 +26,7 @@ function kindBadge(kind: PriorityStudyItem["kind"]) {
       );
     case "TASK":
       return (
-        <Badge variant="indigo">
+        <Badge variant="brand">
           <CheckSquare size={12} /> Tarefa
         </Badge>
       );
@@ -83,12 +83,12 @@ export function StudyQueueCard({ items }: StudyQueueCardProps) {
           {items.map((item) => {
             const color = item.subject_color
               ? getSubjectColor(item.subject_color)
-              : "#4f46e5";
+              : "#0f766e";
 
             return (
               <div
                 key={`${item.kind}-${item.id}`}
-                className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-gray-200 bg-gray-50/60 hover:bg-white hover:border-indigo-200 transition-colors"
+                className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-gray-200 bg-gray-50/60 hover:bg-white hover:border-brand-200 transition-colors"
                 style={{ borderLeftWidth: "4px", borderLeftColor: color }}
               >
                 <div className="min-w-0 flex-1 space-y-1">

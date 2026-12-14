@@ -91,7 +91,7 @@ export function Sessions() {
 
   if (loading)
     return (
-      <div className="text-indigo-600 font-bold">Carregando histórico...</div>
+      <div className="text-brand-600 font-bold">Carregando histórico...</div>
     );
 
   return (
@@ -105,7 +105,7 @@ export function Sessions() {
             Tudo o que você já estudou, organizado por dia.
           </p>
         </div>
-        <div className="flex items-center gap-2 bg-indigo-50 text-indigo-700 font-bold px-4 py-2 rounded-lg">
+        <div className="flex items-center gap-2 bg-brand-50 text-brand-700 font-bold px-4 py-2 rounded-lg">
           <Clock size={18} />
           {formatDuration(totalSeconds)} no total
         </div>
@@ -150,7 +150,7 @@ export function Sessions() {
                         <div
                           className="p-3 rounded-lg text-white shrink-0"
                           style={{
-                            backgroundColor: subject?.color || "#4f46e5",
+                            backgroundColor: subject?.color || "#0f766e",
                           }}
                         >
                           <BookOpen size={20} />
@@ -171,7 +171,7 @@ export function Sessions() {
                           )}
                         </div>
                         <div className="text-right shrink-0">
-                          <p className="font-bold text-indigo-600">
+                          <p className="font-bold text-brand-600">
                             {formatDuration(session.duration ?? 0)}
                           </p>
                           <p className="text-xs text-gray-400">

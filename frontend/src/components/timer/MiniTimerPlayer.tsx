@@ -30,7 +30,7 @@ export function MiniTimerPlayer() {
   const color = getSubjectColor(activeSubject?.color);
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 md:left-72 md:right-auto md:max-w-md z-40 bg-white border border-gray-200 shadow-xl rounded-2xl p-3 flex items-center justify-between gap-3">
+    <div className="fixed bottom-4 left-4 right-4 md:left-72 md:right-auto md:max-w-md z-40 bg-white/95 backdrop-blur ring-1 ring-gray-900/10 shadow-pop rounded-2xl p-3 flex items-center justify-between gap-3">
       <Link
         to="/focus"
         className="flex items-center gap-3 min-w-0 flex-1 group"
@@ -51,7 +51,7 @@ export function MiniTimerPlayer() {
               }`}
             />
           </div>
-          <p className="text-xs font-semibold text-gray-700 truncate group-hover:text-indigo-600">
+          <p className="text-xs font-semibold text-gray-700 truncate group-hover:text-brand-600">
             {activeSubject?.name ?? "Sessão de Estudo"}
             {activeTopic ? ` • ${activeTopic.name}` : ""}
           </p>
@@ -65,7 +65,7 @@ export function MiniTimerPlayer() {
           className={`p-2 rounded-xl transition-colors cursor-pointer ${
             isRunning
               ? "bg-amber-100 text-amber-700 hover:bg-amber-200"
-              : "bg-indigo-600 text-white hover:bg-indigo-700"
+              : "bg-brand-600 text-white hover:bg-brand-700"
           }`}
           title={isRunning ? "Pausar" : "Retomar"}
           aria-label={isRunning ? "Pausar cronômetro" : "Retomar cronômetro"}

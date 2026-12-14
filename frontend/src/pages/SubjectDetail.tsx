@@ -198,7 +198,7 @@ export function SubjectDetail() {
       <div className="flex items-center justify-between gap-4">
         <Link
           to="/subjects"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-600 hover:text-indigo-600 transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-600 hover:text-brand-600 transition-colors"
         >
           <ArrowLeft size={16} />
           Voltar para Disciplinas
@@ -251,7 +251,7 @@ export function SubjectDetail() {
             </div>
             <div className="bg-gray-50 rounded-xl p-3 text-center border border-gray-100">
               <p className="text-xs text-gray-500">Estudado</p>
-              <p className="text-lg font-bold text-indigo-600">
+              <p className="text-lg font-bold text-brand-600">
                 {formatTimeShort(total_studied_seconds)}
               </p>
             </div>
@@ -264,7 +264,7 @@ export function SubjectDetail() {
       </Card>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex bg-white p-1 rounded-xl border border-gray-200 shadow-sm overflow-x-auto">
+        <div className="inline-flex bg-white p-1 rounded-2xl shadow-card ring-1 ring-gray-900/5 overflow-x-auto">
           {(
             [
               { id: "topics", label: `Conteúdos (${topics.length})` },
@@ -279,7 +279,7 @@ export function SubjectDetail() {
               onClick={() => setActiveTab(tab.id)}
               className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === tab.id
-                  ? "bg-indigo-600 text-white"
+                  ? "bg-brand-600 text-white"
                   : "text-gray-600 hover:bg-gray-50"
               }`}
             >
@@ -353,7 +353,7 @@ export function SubjectDetail() {
                 <Card
                   key={topic.id}
                   padding="sm"
-                  className="flex items-center gap-3 hover:border-indigo-200 transition-colors"
+                  className="flex items-center gap-3 hover:border-brand-200 transition-colors"
                 >
                   <button
                     type="button"
@@ -363,7 +363,7 @@ export function SubjectDetail() {
                     {done ? (
                       <CheckCircle className="text-green-500" size={22} />
                     ) : (
-                      <Circle className="hover:text-indigo-500" size={22} />
+                      <Circle className="hover:text-brand-500" size={22} />
                     )}
                   </button>
                   <div className="flex-1 min-w-0">
@@ -399,7 +399,7 @@ export function SubjectDetail() {
                       setEditingTopic(topic);
                       setShowTopicModal(true);
                     }}
-                    className="p-2 text-gray-400 hover:text-indigo-600 rounded-lg cursor-pointer"
+                    className="p-2 text-gray-400 hover:text-brand-600 rounded-lg cursor-pointer"
                   >
                     <Pencil size={16} />
                   </button>
@@ -527,8 +527,10 @@ export function SubjectDetail() {
                 {assessment.date && (
                   <span className="text-xs font-medium text-gray-500 flex items-center gap-1">
                     <Calendar size={14} />
-                    {new Date(assessment.date).toLocaleDateString("pt-BR", {
-                      timeZone: "UTC",
+                    {new Date(assessment.date).toLocaleDateString("pt-BR")} às{" "}
+                    {new Date(assessment.date).toLocaleTimeString("pt-BR", {
+                      hour: "2-digit",
+                      minute: "2-digit",
                     })}
                   </span>
                 )}
@@ -571,7 +573,7 @@ export function SubjectDetail() {
                     </p>
                   )}
                 </div>
-                <span className="font-bold text-indigo-600 text-sm">
+                <span className="font-bold text-brand-600 text-sm">
                   {formatTimeShort(session.duration ?? 0)}
                 </span>
               </Card>

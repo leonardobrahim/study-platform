@@ -2,7 +2,13 @@ import { useEffect, useState, type FormEvent } from "react";
 import { topicService } from "../../services/topicService";
 import type { Assessment } from "../../types/assessment";
 import type { Subject, Topic } from "../../types/subject";
-import { Button, Modal } from "../ui";
+import {
+  dateAndTimeToIso,
+  isoToDateInput,
+  isoToTimeInput,
+} from "../../utils/date";
+import { getSubjectColor } from "../../utils/subjectColors";
+import { Button, Modal, Select } from "../ui";
 
 export interface AssessmentFormPayload {
   title: string;
@@ -30,6 +36,7 @@ interface AssessmentFormState {
   title: string;
   type: "PROVA" | "TRABALHO";
   date: string;
+  time: string;
   weight: string;
   grade: string;
   subject_id: string;
@@ -44,7 +51,8 @@ function getInitialForm(
     return {
       title: editingAssessment.title,
       type: editingAssessment.type,
-      date: editingAssessment.date ? editingAssessment.date.slice(0, 10) : "",
+      date: isoToDateInput(editingAssessment.date),
+      time: isoToTimeInput(editingAssessment.date),
       weight: String(editingAssessment.weight ?? 1),
       grade:
         editingAssessment.grade !== null && editingAssessment.grade !== undefined
@@ -58,6 +66,7 @@ function getInitialForm(
     title: "",
     type: "PROVA",
     date: "",
+    time: "",
     weight: "1",
     grade: "",
     subject_id: defaultSubjectId ?? "",
@@ -112,6 +121,10 @@ export function AssessmentFormModal({
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError("");
+    if (!form.subject_id) {
+      setError("Selecione uma disciplina.");
+      return;
+    }
     const parsedWeight = Number(form.weight);
     if (!parsedWeight || parsedWeight <= 0) {
       setError("O peso deve ser maior que zero.");
@@ -124,7 +137,7 @@ export function AssessmentFormModal({
         {
           title: form.title,
           type: form.type,
-          date: form.date || null,
+          date: dateAndTimeToIso(form.date, form.time),
           weight: parsedWeight,
           grade: form.grade.trim() !== "" ? Number(form.grade) : null,
           subject_id: form.subject_id,
@@ -162,29 +175,30 @@ export function AssessmentFormModal({
             required
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value })}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-colors"
             placeholder="Ex: Prova 1"
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Tipo
             </label>
-            <select
+            <Select
               value={form.type}
-              onChange={(e) =>
+              onChange={(val) =>
                 setForm({
                   ...form,
-                  type: e.target.value as AssessmentFormState["type"],
+                  type: val as AssessmentFormState["type"],
                 })
               }
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
-            >
-              <option value="PROVA">Prova</option>
-              <option value="TRABALHO">Trabalho</option>
-            </select>
+              sheetTitle="Tipo de avaliação"
+              options={[
+                { value: "PROVA", label: "Prova" },
+                { value: "TRABALHO", label: "Trabalho" },
+              ]}
+            />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -194,7 +208,19 @@ export function AssessmentFormModal({
               type="date"
               value={form.date}
               onChange={(e) => setForm({ ...form, date: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+              className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-colors"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Horário (opcional)
+            </label>
+            <input
+              type="time"
+              value={form.time}
+              disabled={!form.date}
+              onChange={(e) => setForm({ ...form, time: e.target.value })}
+              className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-colors disabled:bg-gray-100 disabled:cursor-not-allowed"
             />
           </div>
         </div>
@@ -211,7 +237,7 @@ export function AssessmentFormModal({
               required
               value={form.weight}
               onChange={(e) => setForm({ ...form, weight: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-colors"
               placeholder="Ex: 2"
             />
           </div>
@@ -226,7 +252,7 @@ export function AssessmentFormModal({
               max="100"
               value={form.grade}
               onChange={(e) => setForm({ ...form, grade: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-colors"
               placeholder="Deixe vazio se ainda não saiu"
             />
           </div>
@@ -236,22 +262,20 @@ export function AssessmentFormModal({
           <label className="block text-sm font-medium text-gray-700 mb-1">
             Disciplina
           </label>
-          <select
-            required
+          <Select
             disabled={Boolean(editingAssessment)}
             value={form.subject_id}
-            onChange={(e) =>
-              setForm({ ...form, subject_id: e.target.value, topic_ids: [] })
+            onChange={(val) =>
+              setForm({ ...form, subject_id: val, topic_ids: [] })
             }
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors disabled:bg-gray-100 disabled:cursor-not-allowed"
-          >
-            <option value="">Selecione...</option>
-            {subjects.map((subject) => (
-              <option key={subject.id} value={subject.id}>
-                {subject.name}
-              </option>
-            ))}
-          </select>
+            sheetTitle="Disciplina"
+            placeholder="Selecione..."
+            options={subjects.map((subject) => ({
+              value: subject.id,
+              label: subject.name,
+              dotColor: getSubjectColor(subject.color),
+            }))}
+          />
         </div>
 
         {form.subject_id && (
@@ -274,7 +298,7 @@ export function AssessmentFormModal({
                       type="checkbox"
                       checked={form.topic_ids.includes(topic.id)}
                       onChange={() => toggleTopicSelection(topic.id)}
-                      className="mt-1 text-indigo-600 focus:ring-indigo-500 rounded"
+                      className="mt-1 text-brand-600 focus:ring-brand-500 rounded"
                     />
                     <span className="text-sm text-gray-800">{topic.name}</span>
                   </label>

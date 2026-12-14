@@ -11,11 +11,16 @@ export function SubjectProgressList({
 }: SubjectProgressListProps) {
   return (
     <Card>
-      <div className="flex items-center gap-2 mb-6">
-        <BookOpen className="text-indigo-600" />
-        <h3 className="text-lg font-bold text-gray-900">
-          Progresso por Disciplina
-        </h3>
+      <div className="flex items-center gap-3 mb-6">
+        <div className="bg-brand-100 text-brand-700 p-2 rounded-xl">
+          <BookOpen size={20} />
+        </div>
+        <div>
+          <h3 className="text-lg font-bold text-gray-900">Rumo à aprovação</h3>
+          <p className="text-xs text-gray-500">
+            Conteúdos concluídos em cada disciplina.
+          </p>
+        </div>
       </div>
 
       {subjectsProgress.length === 0 ? (
@@ -28,7 +33,7 @@ export function SubjectProgressList({
                 <div className="flex items-center gap-2.5">
                   <span
                     className="w-3.5 h-3.5 rounded-full shrink-0 border border-black/10"
-                    style={{ backgroundColor: subject.color || "#4f46e5" }}
+                    style={{ backgroundColor: subject.color || "#0f766e" }}
                     title={`Cor: ${subject.name}`}
                   />
                   <span className="font-semibold text-gray-800">
@@ -44,7 +49,7 @@ export function SubjectProgressList({
                   className="h-2.5 rounded-full transition-all duration-500"
                   style={{
                     width: `${subject.progress_percentage}%`,
-                    backgroundColor: subject.color || "#4f46e5",
+                    backgroundColor: subject.color || "#0f766e",
                   }}
                 />
               </div>

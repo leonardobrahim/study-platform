@@ -47,12 +47,12 @@ export function Timer() {
           <Button
             variant="secondary"
             onClick={() => setShowManualModal(true)}
-            className="text-indigo-600 bg-indigo-50 hover:bg-indigo-100 border-indigo-100"
+            className="text-brand-600 bg-brand-50 hover:bg-brand-100 border-brand-100"
           >
             <PlusCircle size={18} />
             Registrar Manualmente
           </Button>
-          <div className="bg-indigo-100 p-3 rounded-full text-indigo-600">
+          <div className="bg-brand-100 p-3 rounded-full text-brand-600">
             <Clock size={24} />
           </div>
         </div>

@@ -1,6 +1,108 @@
 @import "tailwindcss";
 
-/* Fundo levemente acinzentado para o sistema ficar agradável */
-body {
-  @apply bg-gray-50 text-gray-900;
+/*
+  UniTrilha — identidade "Campus Moderno"
+  - brand: azul-petróleo (a trilha)
+  - accent: âmbar (conquistas, destino, urgência positiva)
+  - gray: neutros levemente esverdeados, para combinar com a marca
+*/
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-200: #99f6e4;
+  --color-brand-300: #5eead4;
+  --color-brand-400: #2dd4bf;
+  --color-brand-500: #14a89a;
+  --color-brand-600: #0f766e;
+  --color-brand-700: #0d5f59;
+  --color-brand-800: #0b4a46;
+  --color-brand-900: #07302d;
+
+  --color-accent-50: #fffbeb;
+  --color-accent-100: #fef3c7;
+  --color-accent-200: #fde68a;
+  --color-accent-300: #fcd34d;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b45309;
+
+  --color-gray-50: #f3f7f6;
+  --color-gray-100: #e9f0ef;
+  --color-gray-200: #d9e3e1;
+  --color-gray-300: #c2cfcc;
+  --color-gray-400: #93a39f;
+  --color-gray-500: #5f706d;
+  --color-gray-600: #4a5a57;
+  --color-gray-700: #364543;
+  --color-gray-800: #222d2c;
+  --color-gray-900: #101a19;
+  --color-gray-950: #0a1211;
+
+  --shadow-card: 0 1px 2px rgb(16 26 25 / 0.04),
+    0 8px 24px -12px rgb(16 26 25 / 0.12);
+  --shadow-pop: 0 2px 6px rgb(16 26 25 / 0.06),
+    0 16px 40px -12px rgb(16 26 25 / 0.22);
+
+  --animate-rise: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background: var(--color-brand-200);
+    color: var(--color-brand-900);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

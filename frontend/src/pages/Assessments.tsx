@@ -197,7 +197,7 @@ export function Assessments() {
         ) : (
           <>
             <GradeCalculatorCard assessments={assessments} subjects={subjects} />
-            {renderSection("Próximas Avaliações", upcoming, "text-indigo-600")}
+            {renderSection("Próximas Avaliações", upcoming, "text-brand-600")}
             {renderSection("Avaliações Passadas", past, "text-gray-500")}
           </>
         )}
