@@ -527,8 +527,10 @@ export function SubjectDetail() {
                 {assessment.date && (
                   <span className="text-xs font-medium text-gray-500 flex items-center gap-1">
                     <Calendar size={14} />
-                    {new Date(assessment.date).toLocaleDateString("pt-BR", {
-                      timeZone: "UTC",
+                    {new Date(assessment.date).toLocaleDateString("pt-BR")} às{" "}
+                    {new Date(assessment.date).toLocaleTimeString("pt-BR", {
+                      hour: "2-digit",
+                      minute: "2-digit",
                     })}
                   </span>
                 )}

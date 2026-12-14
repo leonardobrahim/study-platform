@@ -3,6 +3,11 @@ import { topicService } from "../../services/topicService";
 import type { TaskPayload } from "../../services/taskService";
 import type { Subject, Topic } from "../../types/subject";
 import type { Task } from "../../types/task";
+import {
+  dateAndTimeToIso,
+  isoToDateInput,
+  isoToTimeInput,
+} from "../../utils/date";
 import { Button, Modal } from "../ui";
 
 interface TaskFormModalProps {
@@ -18,6 +23,7 @@ interface TaskFormState {
   title: string;
   description: string;
   due_date: string;
+  due_time: string;
   estimated_duration: string;
   priority: "LOW" | "MEDIUM" | "HIGH";
   status: "PENDING" | "COMPLETED";
@@ -33,7 +39,8 @@ function getInitialForm(
     return {
       title: editingTask.title,
       description: editingTask.description ?? "",
-      due_date: editingTask.due_date ? editingTask.due_date.slice(0, 10) : "",
+      due_date: isoToDateInput(editingTask.due_date),
+      due_time: isoToTimeInput(editingTask.due_date),
       estimated_duration: editingTask.estimated_duration
         ? String(editingTask.estimated_duration)
         : "",
@@ -47,6 +54,7 @@ function getInitialForm(
     title: "",
     description: "",
     due_date: "",
+    due_time: "",
     estimated_duration: "",
     priority: "MEDIUM",
     status: "PENDING",
@@ -100,7 +108,7 @@ export function TaskFormModal({
         {
           title: form.title,
           description: form.description || null,
-          due_date: form.due_date || null,
+          due_date: dateAndTimeToIso(form.due_date, form.due_time),
           estimated_duration: form.estimated_duration
             ? Number(form.estimated_duration)
             : null,
@@ -197,7 +205,7 @@ export function TaskFormModal({
           </select>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Prazo
@@ -206,7 +214,19 @@ export function TaskFormModal({
               type="date"
               value={form.due_date}
               onChange={(e) => setForm({ ...form, due_date: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+              className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Horário (opcional)
+            </label>
+            <input
+              type="time"
+              value={form.due_time}
+              disabled={!form.due_date}
+              onChange={(e) => setForm({ ...form, due_time: e.target.value })}
+              className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors disabled:bg-gray-100 disabled:cursor-not-allowed"
             />
           </div>
           <div>
@@ -220,7 +240,7 @@ export function TaskFormModal({
               onChange={(e) =>
                 setForm({ ...form, estimated_duration: e.target.value })
               }
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+              className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
               placeholder="Ex: 60"
             />
           </div>

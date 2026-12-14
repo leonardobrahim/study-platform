@@ -2,6 +2,11 @@ import { useEffect, useState, type FormEvent } from "react";
 import { topicService } from "../../services/topicService";
 import type { Assessment } from "../../types/assessment";
 import type { Subject, Topic } from "../../types/subject";
+import {
+  dateAndTimeToIso,
+  isoToDateInput,
+  isoToTimeInput,
+} from "../../utils/date";
 import { Button, Modal } from "../ui";
 
 export interface AssessmentFormPayload {
@@ -30,6 +35,7 @@ interface AssessmentFormState {
   title: string;
   type: "PROVA" | "TRABALHO";
   date: string;
+  time: string;
   weight: string;
   grade: string;
   subject_id: string;
@@ -44,7 +50,8 @@ function getInitialForm(
     return {
       title: editingAssessment.title,
       type: editingAssessment.type,
-      date: editingAssessment.date ? editingAssessment.date.slice(0, 10) : "",
+      date: isoToDateInput(editingAssessment.date),
+      time: isoToTimeInput(editingAssessment.date),
       weight: String(editingAssessment.weight ?? 1),
       grade:
         editingAssessment.grade !== null && editingAssessment.grade !== undefined
@@ -58,6 +65,7 @@ function getInitialForm(
     title: "",
     type: "PROVA",
     date: "",
+    time: "",
     weight: "1",
     grade: "",
     subject_id: defaultSubjectId ?? "",
@@ -124,7 +132,7 @@ export function AssessmentFormModal({
         {
           title: form.title,
           type: form.type,
-          date: form.date || null,
+          date: dateAndTimeToIso(form.date, form.time),
           weight: parsedWeight,
           grade: form.grade.trim() !== "" ? Number(form.grade) : null,
           subject_id: form.subject_id,
@@ -167,7 +175,7 @@ export function AssessmentFormModal({
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Tipo
@@ -180,7 +188,7 @@ export function AssessmentFormModal({
                   type: e.target.value as AssessmentFormState["type"],
                 })
               }
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+              className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
             >
               <option value="PROVA">Prova</option>
               <option value="TRABALHO">Trabalho</option>
@@ -194,7 +202,19 @@ export function AssessmentFormModal({
               type="date"
               value={form.date}
               onChange={(e) => setForm({ ...form, date: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+              className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Horário (opcional)
+            </label>
+            <input
+              type="time"
+              value={form.time}
+              disabled={!form.date}
+              onChange={(e) => setForm({ ...form, time: e.target.value })}
+              className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors disabled:bg-gray-100 disabled:cursor-not-allowed"
             />
           </div>
         </div>

@@ -6,6 +6,7 @@ import { assessmentService } from "../services/assessmentService";
 import type { Subject } from "../types/subject";
 import { useSemester } from "../hooks/useSemester";
 import { useToast } from "../hooks/useToast";
+import { dateAndTimeToIso } from "../utils/date";
 import { Button, Modal } from "./ui";
 
 interface QuickCaptureModalProps {
@@ -24,6 +25,7 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
   const [title, setTitle] = useState("");
   const [subjectId, setSubjectId] = useState("");
   const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
   const [priority, setPriority] = useState<"LOW" | "MEDIUM" | "HIGH">("MEDIUM");
   const [assessmentType, setAssessmentType] = useState<"PROVA" | "TRABALHO">(
     "PROVA",
@@ -60,11 +62,12 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
 
     setSaving(true);
     try {
+      const isoDate = dateAndTimeToIso(date, time);
       if (kind === "TASK") {
         await taskService.createTask({
           title: title.trim(),
           description: null,
-          due_date: date || null,
+          due_date: isoDate,
           estimated_duration: null,
           priority,
           status: "PENDING",
@@ -76,7 +79,7 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
         await assessmentService.createAssessment({
           title: title.trim(),
           type: assessmentType,
-          date: date || null,
+          date: isoDate,
           subject_id: subjectId,
           topic_ids: [],
         });
@@ -86,6 +89,7 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
       window.dispatchEvent(new CustomEvent("studyapp:data-updated"));
       setTitle("");
       setDate("");
+      setTime("");
       onClose();
     } catch {
       toast.error("Não foi possível salvar. Verifique os campos.");
@@ -171,7 +175,7 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
             </select>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 {kind === "TASK" ? "Prazo" : "Data"}
@@ -181,6 +185,18 @@ export function QuickCaptureModal({ isOpen, onClose }: QuickCaptureModalProps) {
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
                 className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Horário (opcional)
+              </label>
+              <input
+                type="time"
+                value={time}
+                disabled={!date}
+                onChange={(e) => setTime(e.target.value)}
+                className="w-full px-3.5 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none disabled:bg-gray-100 disabled:cursor-not-allowed"
               />
             </div>
 

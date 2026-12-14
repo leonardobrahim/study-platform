@@ -76,8 +76,10 @@ export function AssessmentCard({
           {assessment.date && (
             <span className="flex items-center gap-1 text-sm text-gray-500 mt-1">
               <Calendar size={14} />
-              {new Date(assessment.date).toLocaleDateString("pt-BR", {
-                timeZone: "UTC",
+              {new Date(assessment.date).toLocaleDateString("pt-BR")} às{" "}
+              {new Date(assessment.date).toLocaleTimeString("pt-BR", {
+                hour: "2-digit",
+                minute: "2-digit",
               })}
             </span>
           )}
