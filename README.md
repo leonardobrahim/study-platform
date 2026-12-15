@@ -1,298 +1,166 @@
-# Plataforma de Estudos
+# UniTrilha
 
-Aplicação web para organizar estudos, acompanhar matérias, tarefas, sessões de estudo, avaliações e revisões. O projeto é composto por uma API em Python/FastAPI e uma interface em React + Vite.
+> **Seu copiloto de semestre:** organize disciplinas, foco, revisões espaçadas, tarefas e notas em uma única trilha até a aprovação.
 
-## Visão geral
+Aplicação web full-stack construída com **Python/FastAPI + SQLAlchemy + Alembic + PostgreSQL (Neon)** no backend e **React + TypeScript + Vite + Tailwind CSS v4** no frontend.
 
-A plataforma foi pensada para ajudar o usuário a:
+---
 
-- gerenciar semestres e disciplinas;
-- organizar tópicos e conteúdos de estudo;
-- criar e acompanhar tarefas;
-- registrar sessões de estudo;
-- visualizar dashboard com métricas e progresso;
-- controlar avaliações e revisões;
-- consultar calendário de atividades.
+## Principais funcionalidades
+
+- **Minha Trilha (Dashboard acionável):**
+  - Saudação contextual, sequência de dias ativos (*streak*), KPIs de desempenho e gráficos de tempo por disciplina e ritmo semanal.
+  - Fila de prioridade **"O que estudar agora?"** cruzando revisões pendentes/atrasadas, provas nos próximos 7 dias e tarefas urgentes — com botão **Focar** em 1 clique.
+  - **Heatmap de consistência** dos últimos 90 dias.
+- **Foco (Timer Global + Histórico):**
+  - Cronômetro persistente (`TimerContext` + `localStorage`) com **Mini Player** fixo ao navegar por outras telas.
+  - Registro manual de sessões e histórico agrupado por dia.
+- **Revisão Espaçada Automática:**
+  - Ao finalizar uma sessão vinculada a um conteúdo (ou concluir um tópico), a próxima revisão é agendada nos intervalos `[1, 3, 7, 15, 30]` dias.
+  - Na tela de **Revisões**, a conclusão permite avaliar a dificuldade (*Fácil*, *Médio*, *Difícil*) para recalcular o próximo intervalo automaticamente.
+- **Disciplinas & Detalhe da Matéria (`/subjects/:id`):**
+  - Seletor de **Semestre Ativo** fixo na sidebar com modal para gerenciar e arquivar períodos.
+  - Paleta de cores personalizada aplicada consistentemente em tarefas, avaliações, revisões, calendário e gráficos.
+  - Visão unificada da disciplina com conteúdos, tarefas, avaliações, tempo estudado e **importação de tópicos em lote** (a partir de ementa em texto).
+- **Atividades & Calculadora de Notas:**
+  - Abas integradas de **Tarefas** e **Avaliações** com suporte a data e horário locais.
+  - Peso por avaliação e nota mínima de aprovação na matéria, calculando a média parcial ponderada e quanto falta nas avaliações restantes para passar direto.
+- **Calendário Responsivo & Exportação:**
+  - Grade mensal completa no desktop e mini calendário interativo + lista no mobile.
+  - Exportação em **Planilha (`.csv`)**, **Documento (`.pdf` / impressão)** e **Agenda (`.ics`)**.
+- **Atalho Global (`Ctrl + K` / `+ Nova Atividade`):**
+  - Criação rápida de tarefas ou avaliações de qualquer tela, além de componentes customizados (`Select` com bottom-sheet no mobile, `Modal`, `Toast`, `Skeleton`, `EmptyState`).
+
+---
 
 ## Stack tecnológica
 
 ### Backend
-
-- Python
-- FastAPI
-- SQLAlchemy
-- PostgreSQL
-- Alembic
-- JWT para autenticação
+- **Python 3.14+** / **FastAPI**
+- **SQLAlchemy** + **Alembic** (migrations versionadas)
+- **PostgreSQL** ([Neon](https://neon.tech))
+- **PyJWT** + **bcrypt** (autenticação JWT)
 
 ### Frontend
+- **React 19** + **TypeScript** + **Vite**
+- **Tailwind CSS v4** (tokens semânticos da marca UniTrilha)
+- **React Router v7**
+- **Axios**
+- **Recharts** + **Lucide Icons**
 
-- React
-- TypeScript
-- Vite
-- React Router
-- Axios
-- Recharts
+---
 
 ## Estrutura do projeto
 
 ```text
 study-platform/
 ├── backend/
-│   ├── alembic/
+│   ├── alembic/             # Migrations versionadas
 │   ├── app/
-│   │   ├── api/
-│   │   ├── core/
-│   │   ├── models/
-│   │   └── schemas/
-│   ├── .env
+│   │   ├── api/             # Endpoints FastAPI
+│   │   ├── core/            # Config, database pool e segurança JWT
+│   │   ├── models/          # Models SQLAlchemy
+│   │   ├── schemas/         # Schemas Pydantic
+│   │   └── services/        # Regras de negócio (dashboard, reviews, tasks, calendar, etc.)
 │   ├── requirements.txt
 │   ├── alembic.ini
 │   └── seed_data.py
 ├── frontend/
+│   ├── public/              # Favicon SVG UniTrilha
 │   ├── src/
-│   ├── package.json
-│   ├── vite.config.ts
-│   └── index.html
+│   │   ├── components/      # UI base (Button, Modal, Select, Card, Toast) e módulos por domínio
+│   │   ├── contexts/        # AuthProvider, ToastProvider, SemesterProvider, TimerProvider
+│   │   ├── hooks/
+│   │   ├── pages/
+│   │   ├── services/        # Camada de integração HTTP
+│   │   ├── types/
+│   │   └── utils/
+│   ├── index.html
+│   └── package.json
 ├── .gitignore
 └── README.md
 ```
 
+---
+
 ## Conta de demonstração (Portfólio)
 
-Para testar ou demonstrar a aplicação com dados já preenchidos (semestres, disciplinas, tópicos, tarefas e sessões de estudo):
+Na tela de login, basta clicar em **"Explorar com a conta demo"** ou usar as credenciais:
 
-- **Email:** `portfolio@teste.com`
+- **E-mail:** `portfolio@teste.com`
 - **Senha:** `portfolio123`
 
-### Como popular o banco de dados (Seed)
-
-Após configurar o banco de dados e aplicar as migrações (`alembic upgrade head`), execute o script de semente na pasta `backend`:
-
-```bash
-cd backend
-python seed_data.py
-```
-*(No Windows com venv ativo: `.\venv\Scripts\python.exe seed_data.py`)*
-
-## Requisitos
-
-Antes de rodar o projeto, certifique-se de ter instalado:
-
-- Python 3.10+ ou 3.11+
-- Node.js 18+
-- npm
-- PostgreSQL local ou acessível
-- Git
-
-## Configuração do backend
-
-1. Abra o terminal na pasta do projeto.
-2. Acesse a pasta do backend:
-
-```bash
-cd backend
-```
-
-3. Crie e ative um ambiente virtual:
-
-No Windows (PowerShell):
+Para popular ou atualizar os dados demo no banco conectado:
 
 ```powershell
+cd backend
+.\venv\Scripts\python.exe seed_data.py
+```
+
+Também é possível popular uma conta recém-criada diretamente pela interface no botão **"Popular dados de demonstração"** (via `POST /api/auth/seed-demo`).
+
+---
+
+## Como rodar localmente
+
+### 1. Backend
+```powershell
+cd backend
 python -m venv venv
 .\venv\Scripts\Activate.ps1
-```
-
-No Linux/macOS:
-
-```bash
-python -m venv venv
-source venv/bin/activate
-```
-
-4. Instale as dependências:
-
-```bash
 pip install -r requirements.txt
 ```
 
-5. Configure a variável de ambiente do banco no arquivo `backend/.env`.
-
-Exemplo:
+Configure `backend/.env` (baseado em `backend/.env.example`):
 
 ```env
-DATABASE_URL=postgresql://postgres:senha@localhost:5432/study_platform
-SECRET_KEY=sua_chave_secreta
+DATABASE_URL=postgresql://usuario:senha@host:5432/study_platform?sslmode=require
+SECRET_KEY=gere_uma_chave_forte_com_secrets_token_urlsafe
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=43200
 ```
 
-> Ajuste a URL conforme seu usuário, senha e nome do banco PostgreSQL local.
+Aplique as migrations e inicie a API:
 
-6. Crie o banco e aplique as migrações:
-
-```bash
+```powershell
 alembic upgrade head
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-7. Inicie a API:
+Documentação interativa (Swagger): `http://127.0.0.1:8000/docs`
 
-```bash
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
-
-A API ficará disponível em:
-
-```text
-http://localhost:8000
-```
-
-Documentação automática do Swagger:
-
-```text
-http://localhost:8000/docs
-```
-
-## Configuração do frontend
-
-1. Abra outro terminal.
-2. Acesse a pasta do frontend:
-
-```bash
+### 2. Frontend
+```powershell
 cd frontend
-```
-
-3. (Opcional) Configure a URL da API criando um arquivo `frontend/.env`:
-
-```env
-VITE_API_URL=http://127.0.0.1:8000/api
-```
-> Caso não seja informado, o padrão é `http://127.0.0.1:8000/api`.
-
-4. Instale as dependências:
-
-```bash
 npm install
-```
-
-5. Inicie a aplicação em modo de desenvolvimento:
-
-```bash
 npm run dev
 ```
 
-A interface estará disponível em:
+Interface disponível em `http://localhost:5173`.
 
-```text
-http://localhost:5173
-```
-
-## Como o projeto funciona
-
-- O backend expõe endpoints da API para autenticação, semestres, disciplinas, tópicos, tarefas, sessões de estudo, avaliações e calendário.
-- O frontend consome essa API para renderizar as telas da aplicação.
-- A autenticação usa JWT e o token é enviado em requisições autenticadas via cabeçalho de autorização.
+---
 
 ## Endpoints principais
 
-Alguns endpoints da API incluem:
+- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/seed-demo`
+- `GET / POST / PATCH /api/semesters`
+- `GET / POST / PATCH / DELETE /api/subjects` e `GET /api/subjects/{id}/overview`
+- `GET / POST / PATCH / DELETE /api/topics` e `POST /api/topics/bulk`
+- `GET / POST / PATCH / DELETE /api/tasks`
+- `GET / POST / PATCH / DELETE /api/assessments`
+- `GET /api/reviews` e `PATCH /api/reviews/{id}`
+- `GET / POST / PATCH / DELETE /api/sessions` (`/start`, `/{id}/finish`, `/manual`)
+- `GET /api/calendar/` e `GET /api/calendar/export.ics`
+- `GET /api/dashboard/`
+- `GET /health` e `GET /health/db`
 
-- `/api/auth/register` — cadastro de usuário
-- `/api/auth/login` — login do usuário
-- `/api/semesters` — gerenciamento de semestres
-- `/api/subjects` — disciplinas
-- `/api/topics` — tópicos
-- `/api/tasks` — tarefas
-- `/api/sessions` — sessões de estudo
-- `/api/dashboard` — dados do dashboard
-- `/api/assessments` — avaliações
-- `/api/calendar` — calendário
-- `/api/reviews` — revisões
+---
 
-## Deploy em produção (Nuvem)
+## Deploy gratuito em produção
 
-A aplicação pode ser facilmente hospedada gratuitamente utilizando:
-
-1. **Banco de Dados:** [Supabase](https://supabase.com) (PostgreSQL)
+1. **Banco de Dados:** [Neon](https://neon.tech) (PostgreSQL serverless com branching)
 2. **Backend API:** [Render](https://render.com) (Web Service Python)
-3. **Frontend:** [Vercel](https://vercel.com) (Vite/React)
-
-### Variáveis de ambiente em produção
-
-- **Backend (Render):**
-  - `DATABASE_URL`: String de conexão do Supabase (utilize o modo **Connection Pooling / IPv4**, porta 6543, ex: `postgresql://postgres.[ref]:[senha]@aws-0-sa-east-1.pooler.supabase.com:6543/postgres`).
-  - `SECRET_KEY`: Chave secreta segura para JWT.
-  - `ALGORITHM`: `HS256`
-  - `ACCESS_TOKEN_EXPIRE_MINUTES`: `43200`
-  - **Build Command:** `pip install -r requirements.txt`
-  - **Start Command:** `alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-
-- **Frontend (Vercel):**
-  - `VITE_API_URL`: URL da API na Render com `/api` no final (ex: `https://sua-api.onrender.com/api`).
-  - **Root Directory:** `frontend`
-
-## Comandos úteis
-
-### Backend
-
-```bash
-cd backend
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-alembic upgrade head
-python seed_data.py       # Popular dados de portfólio/teste
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
-
-### Frontend
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-### Build de produção do frontend
-
-```bash
-cd frontend
-npm run build
-```
-
-## Possíveis problemas
-
-### Erro de banco de dados
-
-- Verifique se o PostgreSQL está rodando.
-- Confirme se o banco `study_platform` existe.
-- Confira se a URL no arquivo `.env` está correta.
-
-### Network is unreachable / IPv6 no Supabase (Render)
-
-- Se a Render falhar ao conectar no Supabase com `psycopg2.OperationalError: Network is unreachable`:
-  - No Supabase, clique em **Connect** e ative a opção **Use connection pooling** (porta 6543).
-  - Use o host que contém `.pooler.supabase.com` em vez da conexão direta `db.xxx.supabase.co` (que utiliza IPv6 puro não suportado pela camada gratuita da Render).
-
-### Erro de dependências
-
-- Reinstale os pacotes do backend e do frontend.
-- Verifique a versão do Python e do Node.js.
-
-### API não responde
-
-- Certifique-se de que o backend foi iniciado com `uvicorn`.
-- Verifique se a porta `8000` está disponível.
-
-## Contribuição
-
-Para contribuir com o projeto:
-
-1. Crie uma branch para a feature ou correção.
-2. Faça as alterações.
-3. Teste localmente.
-4. Abra um pull request com descrição clara das mudanças.
-
-## Licença
-
-Este projeto está sendo distribuído sem uma licença específica definida no repositório. Caso seja necessário, ajuste conforme a política da sua organização ou do usuário responsável.
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+   - **Health Check / Keep-alive:** `GET /health/db`
+3. **Frontend:** [Vercel](https://vercel.com) (Root Directory: `frontend`, `VITE_API_URL=https://sua-api.onrender.com/api`)
